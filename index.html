@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Miles in Frame</title>
-<meta name="claude:search" content="A personal travel film gallery with eight short videos from trips between 2016 and 2026. Visitors browse large cinematic stills, filter by year, and open each film to watch it on Google Photos. Looks like a film festival programme with full-bleed photos on a deep green ground.">
+<meta name="claude:search" content="A personal travel film gallery with eight short videos from trips between 2016 and 2026. Visitors browse large cinematic stills, filter by year, and play each film right on the page. Looks like a film festival programme with full-bleed photos on a deep green ground.">
 <meta name="description" content="Short travel films by Asif Chowdhury.">
 <meta property="og:title" content="Miles in Frame">
 <meta property="og:description" content="Short travel films by Asif Chowdhury.">
@@ -75,7 +75,7 @@ footer .wrap{padding-block:40px;display:flex;flex-wrap:wrap;gap:16px;justify-con
 footer b{font:800 22px Syne,sans-serif;color:#fff}
 dialog{border:0;padding:0;background:#061817;color:#fff;border-radius:16px;width:min(960px,94vw);max-height:92vh;overflow:auto}
 dialog::backdrop{background:rgba(4,14,13,.8)}
-dialog img{width:100%;aspect-ratio:16/9;object-fit:cover}
+dialog img,.vid{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;border:0;background:#000}
 dialog .in{padding:22px 24px 26px;display:flex;flex-direction:column;gap:10px}
 dialog h3{font-size:clamp(26px,3.5vw,38px)}
 dialog p{margin:0;color:#bcd0ca}
@@ -98,20 +98,20 @@ dialog p{margin:0;color:#bcd0ca}
 </header>
 <section class="bar" id="films"><div class="wrap"><h2>The Films</h2><div class="chips" id="chips"></div></div></section>
 <main class="wrap"><div class="films" id="grid"></div></main>
-<footer><div class="wrap"><b>Miles in Frame</b><span>Filmed and edited by Asif Chowdhury. <a href="https://photos.app.goo.gl/brTzYCvedjGSTWZV8" target="_blank" rel="noopener">See the whole album</a></span></div></footer>
-<dialog id="dlg"><img id="dImg" alt=""><div class="in"><span class="yr" id="dYr"></span><h3 id="dT"></h3><p class="where" id="dW" style="color:#fff"></p><p id="dD"></p><div class="btns"><a class="btn go" id="dGo" href="#" target="_blank" rel="noopener">Watch</a><button class="btn" id="dX" type="button">Close</button></div><p class="soon" id="dS"></p></div></dialog>
+<footer><div class="wrap"><b>Miles in Frame</b><span>Filmed and edited by Asif Chowdhury.</span></div></footer>
+<dialog id="dlg"><div id="dV"></div><div class="in"><span class="yr" id="dYr"></span><h3 id="dT"></h3><p class="where" id="dW" style="color:#fff"></p><p id="dD"></p><div class="btns"><button class="btn" id="dX" type="button">Close</button></div><p class="soon" id="dS"></p></div></dialog>
 <script>
 {
-// url: each film's Google Photos link (from the shared Travel Movies album)
+// yt: each film's unlisted YouTube video id
 const films=[
- {id:'farm-2026',t:'Farm 2026',y:2026,dur:'3:57',where:'The farm',d:'A weekend at the farm with family.',url:'https://photos.google.com/share/AF1QipPDdKHc4lETrfbcconeet1F4-M8WzdfM66OhJJRkygfb39VGBTmjFfPLtTlRVnB3A/photo/AF1QipOrKDGQXEpYCKDYgitZT3e65Snb4_sII_OtwRDo?key=c29sakxLTjlBS2RkWUZZYUpONVB3VHpnVlN2bDl3'},
- {id:'texas-summer-2021',t:'Texas 2021: Summer',y:2021,dur:'4:01',where:'Austin, Texas',d:'A summer trip to Austin.',url:'https://photos.google.com/share/AF1QipPDdKHc4lETrfbcconeet1F4-M8WzdfM66OhJJRkygfb39VGBTmjFfPLtTlRVnB3A/photo/AF1QipNdR57n14cLBZ8mdL6yyUtiKf43CmWiE27FwLe8?key=c29sakxLTjlBS2RkWUZZYUpONVB3VHpnVlN2bDl3'},
- {id:'texas-winter-2021',t:'Texas 2021: Winter',y:2021,dur:'2:44',where:'Houston, Texas',d:'A winter trip to Houston.',url:'https://photos.google.com/share/AF1QipPDdKHc4lETrfbcconeet1F4-M8WzdfM66OhJJRkygfb39VGBTmjFfPLtTlRVnB3A/photo/AF1QipOVPhAeFVeC-zqcKZssJzdnxGkqQWfa7qTx6id5?key=c29sakxLTjlBS2RkWUZZYUpONVB3VHpnVlN2bDl3'},
- {id:'bangladesh-2018',t:'Bangladesh 2018',y:2018,dur:'4:33',where:'Dhaka and Suagazi, Bangladesh',d:'Visiting family in Bangladesh.',url:'https://photos.google.com/share/AF1QipPDdKHc4lETrfbcconeet1F4-M8WzdfM66OhJJRkygfb39VGBTmjFfPLtTlRVnB3A/photo/AF1QipN1x948ngDriE0lNeCMq7r7Cv-ekArZiOsnH5HR?key=c29sakxLTjlBS2RkWUZZYUpONVB3VHpnVlN2bDl3'},
- {id:'europe-2017',t:'Europe 2017',y:2017,dur:'11:20',where:'Madrid, Lisbon and Barcelona',d:'A trip through Spain and Portugal.',url:'https://photos.google.com/share/AF1QipPDdKHc4lETrfbcconeet1F4-M8WzdfM66OhJJRkygfb39VGBTmjFfPLtTlRVnB3A/photo/AF1QipNDH-1-yXr3ENvv6qUu-kdAEB5KMorf_oF8yksK?key=c29sakxLTjlBS2RkWUZZYUpONVB3VHpnVlN2bDl3'},
- {id:'atlanta-2017',t:'Atlanta 2017',y:2017,dur:'3:12',where:'Atlanta, Georgia',d:'Touring CNN Center and the World of Coca-Cola, and trying every soda flavor.',url:'https://photos.google.com/share/AF1QipPDdKHc4lETrfbcconeet1F4-M8WzdfM66OhJJRkygfb39VGBTmjFfPLtTlRVnB3A/photo/AF1QipPsZb0qh3fJTWs1cC3SfmoRmzwhBLiDoUVPsj9y?key=c29sakxLTjlBS2RkWUZZYUpONVB3VHpnVlN2bDl3'},
- {id:'pnw-2017',t:'Pacific Northwest 2017',y:2017,dur:'2:30',where:'Northern California, Oregon and Washington',d:'A road trip up the West Coast to Seattle.',url:'https://photos.google.com/share/AF1QipPDdKHc4lETrfbcconeet1F4-M8WzdfM66OhJJRkygfb39VGBTmjFfPLtTlRVnB3A/photo/AF1QipM1mckjGiDFf7UpaCFRiRZDMmsfKoKQgGGNuiuy?key=c29sakxLTjlBS2RkWUZZYUpONVB3VHpnVlN2bDl3'},
- {id:'europe-2016',t:'Europe 2016',y:2016,dur:'9:30',where:'Switzerland and Germany',d:'A summer trip to Europe.',url:'https://photos.google.com/share/AF1QipPDdKHc4lETrfbcconeet1F4-M8WzdfM66OhJJRkygfb39VGBTmjFfPLtTlRVnB3A/photo/AF1QipODlWzSzgGeR0kZaK4WtyJYb6-ksghDPDXPPlJG?key=c29sakxLTjlBS2RkWUZZYUpONVB3VHpnVlN2bDl3'}
+ {id:'farm-2026',t:'Farm 2026',y:2026,dur:'3:57',where:'The farm',d:'A weekend at the farm with family.',yt:'pqQzENzQh5M'},
+ {id:'texas-summer-2021',t:'Texas 2021: Summer',y:2021,dur:'4:01',where:'Austin, Texas',d:'A summer trip to Austin.',yt:'aH6li7iSCcg'},
+ {id:'texas-winter-2021',t:'Texas 2021: Winter',y:2021,dur:'2:44',where:'Houston, Texas',d:'A winter trip to Houston.',yt:'8HqxzWKr_TA'},
+ {id:'bangladesh-2018',t:'Bangladesh 2018',y:2018,dur:'4:33',where:'Dhaka and Suagazi, Bangladesh',d:'Visiting family in Bangladesh.',yt:'FEDLo-hdE44'},
+ {id:'europe-2017',t:'Europe 2017',y:2017,dur:'11:20',where:'Madrid, Lisbon and Barcelona',d:'A trip through Spain and Portugal.',yt:'oATlC-H8RfY'},
+ {id:'atlanta-2017',t:'Atlanta 2017',y:2017,dur:'3:12',where:'Atlanta, Georgia',d:'Touring CNN Center and the World of Coca-Cola, and trying every soda flavor.',yt:'uJK2nPpeCbs'},
+ {id:'pnw-2017',t:'Pacific Northwest 2017',y:2017,dur:'2:30',where:'Northern California, Oregon and Washington',d:'A road trip up the West Coast to Seattle.',yt:'tHmJX9xXOfA'},
+ {id:'europe-2016',t:'Europe 2016',y:2016,dur:'9:30',where:'Switzerland and Germany',d:'A summer trip to Europe.',yt:'AxOVIaAfpw0'}
 ];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const grid=document.getElementById('grid'),chips=document.getElementById('chips');
@@ -125,18 +125,18 @@ function draw(){
 const dlg=document.getElementById('dlg'),$=i=>document.getElementById(i);
 function open(id){
  const f=films.find(x=>x.id===id);if(!f)return;
- $('dImg').src=`thumbs/${f.id}.jpg`;$('dImg').alt=`Still from ${f.t}`;
+ $('dV').innerHTML=f.yt?`<iframe class="vid" src="https://www.youtube-nocookie.com/embed/${f.yt}?autoplay=1&rel=0&playsinline=1" title="${esc(f.t)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`:`<img src="thumbs/${f.id}.jpg" alt="Still from ${esc(f.t)}">`;
  $('dYr').textContent=`${f.y} · ${f.dur}`;$('dT').textContent=f.t;$('dW').textContent=f.where;$('dD').textContent=f.d;
- $('dGo').hidden=!f.url;if(f.url)$('dGo').href=f.url;
- $('dS').textContent=f.url?'':'This film is being uploaded. Check back soon.';
+ $('dS').textContent=f.yt?'':'This film is being uploaded. Check back soon.';
  dlg.showModal?dlg.showModal():dlg.setAttribute('open','');
 }
 grid.addEventListener('click',e=>{const b=e.target.closest('.shot');if(b)open(b.dataset.id)});
 chips.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;pick=b.dataset.y==='All'?'All':+b.dataset.y;draw()});
 $('dX').addEventListener('click',()=>dlg.close());
 dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+dlg.addEventListener('close',()=>{$('dV').innerHTML=''});
 draw();
-addEventListener('claude:export',e=>e.detail.setRows('#grid',films.map(f=>({Film:f.t,Year:f.y,Length:f.dur,Where:f.where,About:f.d,Link:f.url||'Coming soon'}))));
+addEventListener('claude:export',e=>e.detail.setRows('#grid',films.map(f=>({Film:f.t,Year:f.y,Length:f.dur,Where:f.where,About:f.d,Link:f.yt?`https://youtu.be/${f.yt}`:'Coming soon'}))));
 }
 </script>
 </body>
