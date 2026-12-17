@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Postcards in Motion</title>
+<meta name="claude:search" content="A personal travel film gallery with eight short videos from trips between 2016 and 2026. Visitors browse large cinematic stills, filter by year, and open each film to watch it on Google Photos. Looks like a film festival programme with full-bleed photos on a deep green ground.">
+<meta name="description" content="Short travel films by Asif.">
+<meta property="og:title" content="Postcards in Motion">
+<meta property="og:description" content="Short travel films by Asif.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://asifchowdhury1.github.io/travel/">
+<meta property="og:image" content="https://asifchowdhury1.github.io/travel/hero.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="artifact-thumbnail" href="thumbs/europe-2016.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Manrope:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f6f4ee,#0c2624);--ink:light-dark(#0f201f,#eef3ef);--soft:light-dark(#4a5a58,#a9bcb7);--band:light-dark(#0e3b3a,#08201e);--card:light-dark(#ffffff,#113230);--line:light-dark(#dcd8cc,#1f4643);--acc:#ff6b4a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:Syne,system-ui,sans-serif;line-height:1.05;margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(16px,4vw)}
+nav{position:absolute;inset:0 0 auto;z-index:3;color:#fff}
+nav .wrap{display:flex;justify-content:space-between;align-items:center;padding-block:20px;gap:16px}
+nav b{font:800 18px Syne,sans-serif}
+nav a{text-decoration:none;font-weight:600;opacity:.9}
+.hero{position:relative;min-height:min(86vh,760px);display:flex;align-items:flex-end;color:#fff;background:#0e3b3a}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:35% 30%}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(6,24,23,0) 35%,rgba(6,24,23,.75) 100%),linear-gradient(180deg,rgba(6,24,23,.35) 0%,rgba(6,24,23,0) 25%)}
+.hero .wrap>*{margin-left:auto;max-width:min(560px,52%)}
+.hero .meta{justify-content:flex-start}
+.hero .wrap{position:relative;z-index:2;padding-block:56px;width:100%}
+.hero h1{font-size:clamp(38px,5.6vw,84px);font-weight:800;letter-spacing:-.01em}
+.hero p{font-size:clamp(17px,2vw,20px);max-width:44ch;margin:18px 0 0;opacity:.92}
+.meta{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:28px;font-weight:600}
+.meta span{display:flex;align-items:baseline;gap:8px}
+.meta strong{font:800 28px Syne,sans-serif;color:var(--acc)}
+.cap{position:absolute;right:max(16px,4vw);top:76px;z-index:2;font-size:13px;opacity:.8}
+.bar{background:var(--band);color:#eef3ef}
+.bar .wrap{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding-block:18px}
+.bar h2{font-size:clamp(24px,3vw,32px)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{font:600 15px Manrope,sans-serif;min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid rgba(238,243,239,.35);background:transparent;color:inherit;cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#1a0d08}
+button:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.films{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:clamp(20px,3vw,36px);padding-block:clamp(28px,4vw,56px)}
+.film{background:var(--card);border-radius:18px;overflow:hidden;border:1px solid var(--line);display:flex;flex-direction:column}
+.film.lead{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)}
+.shot{position:relative;display:block;aspect-ratio:16/9;overflow:hidden;background:#0e3b3a;border:0;padding:0;cursor:pointer;width:100%}
+.film.lead .shot{aspect-ratio:auto;min-height:100%}
+.shot img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
+.shot:hover img{transform:scale(1.04)}
+.play{position:absolute;left:16px;bottom:16px;display:flex;align-items:center;gap:10px;color:#fff;font-weight:700;font-size:15px;text-shadow:0 1px 8px rgba(0,0,0,.5)}
+.play i{width:52px;height:52px;border-radius:50%;background:var(--acc);display:grid;place-items:center;box-shadow:0 6px 20px rgba(0,0,0,.3)}
+.play i::before{content:"";border-left:16px solid #1a0d08;border-top:10px solid transparent;border-bottom:10px solid transparent;margin-left:4px}
+.dur{position:absolute;right:12px;top:12px;background:rgba(6,24,23,.75);color:#fff;font-size:13px;font-weight:600;padding:3px 10px;border-radius:999px}
+.txt{padding:20px 22px 24px;display:flex;flex-direction:column;gap:8px}
+.film.lead .txt{padding:clamp(22px,3vw,40px);justify-content:center}
+.yr{color:var(--acc);font:700 15px Syne,sans-serif}
+.txt h3{font-size:clamp(24px,2.4vw,30px)}
+.film.lead h3{font-size:clamp(30px,3.6vw,46px)}
+.txt p{margin:0;color:var(--soft)}
+.where{font-weight:600;color:var(--ink)!important}
+.soon{font-size:13px;color:var(--soft)}
+footer{background:var(--band);color:#cfe0db;margin-top:20px}
+footer .wrap{padding-block:40px;display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:baseline}
+footer b{font:800 22px Syne,sans-serif;color:#fff}
+dialog{border:0;padding:0;background:#061817;color:#fff;border-radius:16px;width:min(960px,94vw);max-height:92vh;overflow:auto}
+dialog::backdrop{background:rgba(4,14,13,.8)}
+dialog img{width:100%;aspect-ratio:16/9;object-fit:cover}
+dialog .in{padding:22px 24px 26px;display:flex;flex-direction:column;gap:10px}
+dialog h3{font-size:clamp(26px,3.5vw,38px)}
+dialog p{margin:0;color:#bcd0ca}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:999px;font:700 15px Manrope,sans-serif;text-decoration:none;border:1.5px solid rgba(255,255,255,.35);background:transparent;color:#fff;cursor:pointer}
+.btn.go{background:var(--acc);border-color:var(--acc);color:#1a0d08}
+@media(max-width:760px){.hero .wrap>*{max-width:none;margin-left:0}.hero::after{background:linear-gradient(180deg,rgba(6,24,23,.3) 0%,rgba(6,24,23,0) 25%,rgba(6,24,23,0) 50%,rgba(6,24,23,.88) 100%)}.hero{min-height:88vh}.film.lead{display:flex}.film.lead .shot{aspect-ratio:16/9}.cap{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.shot img{transition:none}}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><b>Postcards in Motion</b><a href="#films">The Films</a></div></nav>
+<header class="hero">
+  <img src="hero.jpg" alt="Asif smiling on a tree-lined path">
+  <div class="wrap">
+    <h1>Postcards in Motion</h1>
+    <p>Short travel films by Asif.</p>
+    <div class="meta"><span><strong>8</strong> films</span><span><strong>41</strong> minutes</span><span><strong>2016–2026</strong></span></div>
+  </div>
+</header>
+<section class="bar" id="films"><div class="wrap"><h2>The Films</h2><div class="chips" id="chips"></div></div></section>
+<main class="wrap"><div class="films" id="grid"></div></main>
+<footer><div class="wrap"><b>Postcards in Motion</b><span>Filmed and edited by Asif. Films play on Google Photos. <a href="https://photos.app.goo.gl/brTzYCvedjGSTWZV8" target="_blank" rel="noopener">See the whole album</a></span></div></footer>
+<dialog id="dlg"><img id="dImg" alt=""><div class="in"><span class="yr" id="dYr"></span><h3 id="dT"></h3><p class="where" id="dW" style="color:#fff"></p><p id="dD"></p><div class="btns"><a class="btn go" id="dGo" href="#" target="_blank" rel="noopener">Watch on Google Photos</a><button class="btn" id="dX" type="button">Close</button></div><p class="soon" id="dS"></p></div></dialog>
+<script>
+{
+// url: each film's Google Photos link (from the shared Travel Movies album)
+const films=[
+ {id:'farm-2026',t:'Farm 2026',y:2026,dur:'3:57',where:'A weekend out on the farm',d:'ATV laps across the field, pizza made from scratch, a fire pit going all evening, ludo at the kitchen table, and a pink sky to close it out.',url:'https://photos.google.com/share/AF1QipPDdKHc4lETrfbcconeet1F4-M8WzdfM66OhJJRkygfb39VGBTmjFfPLtTlRVnB3A/photo/AF1QipOrKDGQXEpYCKDYgitZT3e65Snb4_sII_OtwRDo?key=c29sakxLTjlBS2RkWUZZYUpONVB3VHpnVlN2bDl3'},
+ {id:'texas-summer-2021',t:'Texas 2021: Summer',y:2021,dur:'4:01',where:'Austin, Texas',d:'Lakeside walks, a pool day, the climb up to the overlooks above Lake Austin at golden hour, and some target practice out in the countryside.',url:'https://photos.google.com/share/AF1QipPDdKHc4lETrfbcconeet1F4-M8WzdfM66OhJJRkygfb39VGBTmjFfPLtTlRVnB3A/photo/AF1QipNdR57n14cLBZ8mdL6yyUtiKf43CmWiE27FwLe8?key=c29sakxLTjlBS2RkWUZZYUpONVB3VHpnVlN2bDl3'},
+ {id:'texas-winter-2021',t:'Texas 2021: Winter',y:2021,dur:'2:44',where:'Houston, Texas',d:'A candlelit wedding reception, ducks on the neighbourhood lake, sunsets over the water and a big taco night with family.',url:'https://photos.google.com/share/AF1QipPDdKHc4lETrfbcconeet1F4-M8WzdfM66OhJJRkygfb39VGBTmjFfPLtTlRVnB3A/photo/AF1QipOVPhAeFVeC-zqcKZssJzdnxGkqQWfa7qTx6id5?key=c29sakxLTjlBS2RkWUZZYUpONVB3VHpnVlN2bDl3'},
+ {id:'bangladesh-2018',t:'Bangladesh 2018',y:2018,dur:'4:33',where:'Dhaka and family homes',d:'The long flight over, city streets and balconies, a misty lake, the cows in the yard, and plenty of home cooking with family.',url:'https://photos.google.com/share/AF1QipPDdKHc4lETrfbcconeet1F4-M8WzdfM66OhJJRkygfb39VGBTmjFfPLtTlRVnB3A/photo/AF1QipN1x948ngDriE0lNeCMq7r7Cv-ekArZiOsnH5HR?key=c29sakxLTjlBS2RkWUZZYUpONVB3VHpnVlN2bDl3'},
+ {id:'europe-2017',t:'Europe 2017',y:2017,dur:'11:20',where:'Madrid, Lisbon and Barcelona',d:'Busy Madrid streets, orange trees and custard tarts in Portugal, a beach at golden hour, and a night match from high up in Camp Nou.',url:'https://photos.google.com/share/AF1QipPDdKHc4lETrfbcconeet1F4-M8WzdfM66OhJJRkygfb39VGBTmjFfPLtTlRVnB3A/photo/AF1QipNDH-1-yXr3ENvv6qUu-kdAEB5KMorf_oF8yksK?key=c29sakxLTjlBS2RkWUZZYUpONVB3VHpnVlN2bDl3'},
+ {id:'atlanta-2017',t:'Atlanta 2017',y:2017,dur:'3:12',where:'Atlanta, Georgia',d:'Behind the scenes at CNN Center, then the World of Coca-Cola: the vault, the wall of bottles, and every soda flavour you can taste.',url:'https://photos.google.com/share/AF1QipPDdKHc4lETrfbcconeet1F4-M8WzdfM66OhJJRkygfb39VGBTmjFfPLtTlRVnB3A/photo/AF1QipPsZb0qh3fJTWs1cC3SfmoRmzwhBLiDoUVPsj9y?key=c29sakxLTjlBS2RkWUZZYUpONVB3VHpnVlN2bDl3'},
+ {id:'pnw-2017',t:'Pacific Northwest 2017',y:2017,dur:'2:30',where:'Northern California, Oregon and Washington',d:'A road trip north past snowy Mount Shasta, into Oregon, out to the misty coast and on to the Seattle skyline.',url:'https://photos.google.com/share/AF1QipPDdKHc4lETrfbcconeet1F4-M8WzdfM66OhJJRkygfb39VGBTmjFfPLtTlRVnB3A/photo/AF1QipM1mckjGiDFf7UpaCFRiRZDMmsfKoKQgGGNuiuy?key=c29sakxLTjlBS2RkWUZZYUpONVB3VHpnVlN2bDl3'},
+ {id:'europe-2016',t:'Europe 2016',y:2016,dur:'9:30',where:'Switzerland',d:'Cogwheel train up Mount Pilatus, alpine ridges and cable cars, the fountains of Basel, a boat to the Rhine Falls and the green river through Bern.',url:'https://photos.google.com/share/AF1QipPDdKHc4lETrfbcconeet1F4-M8WzdfM66OhJJRkygfb39VGBTmjFfPLtTlRVnB3A/photo/AF1QipODlWzSzgGeR0kZaK4WtyJYb6-ksghDPDXPPlJG?key=c29sakxLTjlBS2RkWUZZYUpONVB3VHpnVlN2bDl3'}
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const grid=document.getElementById('grid'),chips=document.getElementById('chips');
+const years=['All',...new Set(films.map(f=>f.y))];
+let pick='All';
+function draw(){
+ const list=films.filter(f=>pick==='All'||f.y===pick);
+ grid.innerHTML=list.map((f,i)=>`<article class="film${i===0?' lead':''}"><button class="shot" data-id="${f.id}" aria-label="Open ${esc(f.t)}"><img src="thumbs/${f.id}.jpg" alt="Still from ${esc(f.t)}" loading="${i<3?'eager':'lazy'}"><span class="dur">${f.dur}</span><span class="play"><i></i>Watch</span></button><div class="txt"><span class="yr">${f.y}</span><h3>${esc(f.t)}</h3><p class="where">${esc(f.where)}</p><p>${esc(f.d)}</p></div></article>`).join('');
+ chips.innerHTML=years.map(y=>`<button type="button" data-y="${y}" aria-pressed="${y===pick}">${y}</button>`).join('');
+}
+const dlg=document.getElementById('dlg'),$=i=>document.getElementById(i);
+function open(id){
+ const f=films.find(x=>x.id===id);if(!f)return;
+ $('dImg').src=`thumbs/${f.id}.jpg`;$('dImg').alt=`Still from ${f.t}`;
+ $('dYr').textContent=`${f.y} · ${f.dur}`;$('dT').textContent=f.t;$('dW').textContent=f.where;$('dD').textContent=f.d;
+ $('dGo').hidden=!f.url;if(f.url)$('dGo').href=f.url;
+ $('dS').textContent=f.url?'':'This film is being uploaded. Check back soon.';
+ dlg.showModal?dlg.showModal():dlg.setAttribute('open','');
+}
+grid.addEventListener('click',e=>{const b=e.target.closest('.shot');if(b)open(b.dataset.id)});
+chips.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;pick=b.dataset.y==='All'?'All':+b.dataset.y;draw()});
+$('dX').addEventListener('click',()=>dlg.close());
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+draw();
+addEventListener('claude:export',e=>e.detail.setRows('#grid',films.map(f=>({Film:f.t,Year:f.y,Length:f.dur,Where:f.where,About:f.d,Link:f.url||'Coming soon'}))));
+}
+</script>
+</body>
+</html>
