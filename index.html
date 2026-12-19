@@ -65,11 +65,11 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--acc);outline-offset
 
 /* hero */
 .hero{position:relative;height:100svh;min-height:560px;overflow:hidden;isolation:isolate;background:#000}
-.slides,.slides div,.drone{position:absolute;inset:0}
+.slides,.slides div,.reel,.reel video{position:absolute;inset:0}
 .slides div{background-size:cover;background-position:center;opacity:0;transform:scale(1.18);transition:opacity 1.6s ease,transform 9s linear;will-change:transform,opacity}
 .slides div.on{opacity:1;transform:scale(1.02)}
-.drone{width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.5s}
-.hero.has-video .drone{opacity:1}
+.reel video{width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.2s ease}
+.reel video.on{opacity:1}
 .hero.has-video .slides{opacity:0}
 .hero::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(8,9,11,.55) 0%,rgba(8,9,11,0) 60%),radial-gradient(120% 90% at 50% 40%,transparent 30%,rgba(8,9,11,.75) 100%),linear-gradient(180deg,rgba(8,9,11,.5) 0%,transparent 22%,transparent 50%,rgba(8,9,11,.95) 100%)}
 .hero-in{position:absolute;inset:auto 0 0;z-index:2;padding:0 var(--pad) clamp(28px,5vh,56px)}
@@ -258,8 +258,8 @@ dialog[open]{animation:dIn .5s var(--ease)}
 
 <section class="hero" id="hero" aria-label="Intro">
  <div class="slides" id="slides" aria-hidden="true"></div>
- <!-- Drone clip goes here: add media/hero.mp4 (and optional media/hero.webm) and it replaces the slideshow automatically. -->
- <video class="drone" id="drone" muted loop playsinline preload="none" aria-hidden="true"></video>
+ <!-- Drone reel: clips listed in media/drone/clips.json play in rotation. With no clips, the film-still slideshow shows instead. -->
+ <div class="reel" id="reel" aria-hidden="true"><video muted playsinline preload="auto"></video><video muted playsinline preload="auto"></video></div>
  <div class="hero-in">
   <div class="kick mono">Short travel films · 2016 — 2026</div>
   <h1 class="title" id="title"><span class="line"><span class="w">Asif's</span></span><span class="line"><em class="w">Travels</em></span></h1>
@@ -356,7 +356,7 @@ document.querySelectorAll('#title .w').forEach((w,wi)=>{w.innerHTML=[...w.textCo
 let gone=0;const go=()=>{if(gone++)return;$('intro').classList.add('out');document.body.classList.add('ready');setTimeout(()=>$('intro').remove(),1400)};
 addEventListener('load',()=>setTimeout(go,RM?0:450));setTimeout(go,2500);
 
-/* hero slideshow (placeholder until a drone clip is added) */
+/* hero slideshow of film stills (shown until the drone reel starts) */
 const order=['europe-2016','europe-2017','pnw-2017','texas-summer-2021','bangladesh-2018','farm-2026','texas-winter-2021','atlanta-2017'].map(id=>films.find(f=>f.id===id));
 const SLIDE=6000;
 $('slides').innerHTML=order.map(f=>`<div data-bg="thumbs/${f.id}.jpg"></div>`).join('');
@@ -373,15 +373,37 @@ function show(n){
  clearTimeout(timer);if(!RM)timer=setTimeout(()=>show(si+1),SLIDE);
 }
 show(0);
-document.addEventListener('visibilitychange',()=>{if(document.hidden)clearTimeout(timer);else show(si)});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)clearTimeout(timer);else if(!$('hero').classList.contains('has-video'))show(si)});
 
-/* drone video: used automatically once media/hero.mp4 exists */
-const v=$('drone');
-if(!RM){
- ['webm','mp4'].forEach(t=>{const s=document.createElement('source');s.src=`media/hero.${t}`;s.type=`video/${t}`;v.appendChild(s)});
- v.addEventListener('loadeddata',()=>{$('hero').classList.add('has-video');clearTimeout(timer);v.play().catch(()=>{})});
- v.preload='auto';v.load();
-}
+/* drone reel: rotates through media/drone/clips.json (add more clips there later) */
+if(!RM)fetch('media/drone/clips.json',{cache:'no-cache'}).then(r=>r.ok?r.json():[]).then(clips=>{
+ if(!clips.length)return;
+ const V=[...$('reel').children];let front=-1,ri=-1,going=false,started=false,errs=0;
+ const tks=[];
+ function next(){
+  if(going)return;going=true;
+  ri=(ri+1)%clips.length;const c=clips[ri],bi=front<0?0:front^1,v=V[bi];
+  v.poster=c.poster||'';v.src=c.src;
+  const go=()=>{v.removeEventListener('canplay',go);v.currentTime=0;v.play().then(()=>{
+   const old=front>=0?V[front]:null;
+   v.classList.add('on');if(old)old.classList.remove('on');front=bi;going=false;
+   if(old)setTimeout(()=>{if(!old.classList.contains('on'))old.pause()},1400);
+   if(!started){started=true;clearTimeout(timer);$('hero').classList.add('has-video');
+    $('ticks').innerHTML=clips.map(()=>'<i></i>').join('');tks.push(...$('ticks').children)}
+   $('nowT').textContent=c.title||c.place||'Drone footage';$('nowW').textContent=c.where||'Drone footage';
+   tks.forEach((x,i)=>{x.classList.remove('on');x.classList.toggle('done',i<ri)});
+   const t=tks[ri];t.style.setProperty('--dur',Math.max(1,(v.duration||8)-1.2)+'s');void t.offsetWidth;t.classList.add('on');
+  }).catch(()=>{going=false})};
+  if(v.readyState>=3)go();else v.addEventListener('canplay',go);
+ }
+ V.forEach((v,i)=>{
+  v.addEventListener('timeupdate',()=>{if(i===front&&v.duration&&v.duration-v.currentTime<1.2)next()});
+  v.addEventListener('ended',()=>{if(i===front)next()});
+  v.addEventListener('error',()=>{if(i!==front&&++errs<clips.length*2){going=false;setTimeout(next,300)}});
+ });
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&front>=0){V[front].play().catch(()=>{});clearTimeout(timer)}});
+ next();
+}).catch(()=>{});
 
 /* top bar */
 const top=$('top');addEventListener('scroll',()=>top.classList.toggle('solid',scrollY>60),{passive:true});
