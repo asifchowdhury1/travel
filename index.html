@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Asif's Travels</title>
-<meta name="claude:search" content="A personal travel film site with eight short videos from trips between 2016 and 2026. A dark, cinematic page with a full-screen moving hero, a scrolling ticker of places, animated stats, a film grid and an index list. Each film plays on the page in a pop-up YouTube player.">
-<meta name="description" content="Short travel films by Asif Chowdhury.">
+<title>Asif's Archive</title>
+<meta name="claude:search" content="Asif Chowdhury's personal archive: travel films, year recap videos, drone clips and photo albums. A dark, cinematic page with a full-screen drone reel, a travel film grid, a drone clip gallery and placeholders for recaps and albums still to come.">
+<meta name="description" content="Travel films, year recaps, drone clips and photos by Asif Chowdhury.">
 <meta name="theme-color" content="#08090b">
-<meta property="og:title" content="Asif's Travels">
-<meta property="og:description" content="Short travel films by Asif Chowdhury.">
+<meta property="og:title" content="Asif's Archive">
+<meta property="og:description" content="Travel films, year recaps, drone clips and photos by Asif Chowdhury.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://asifchowdhury1.github.io/travel/">
 <meta property="og:image" content="https://asifchowdhury1.github.io/travel/thumbs/europe-2016.jpg">
@@ -211,6 +211,50 @@ dialog[open]{animation:dIn .5s var(--ease)}
 .ib:hover{background:var(--ink);color:#120b05}
 .x{position:absolute;top:clamp(12px,2vw,24px);right:clamp(12px,2vw,24px);z-index:2}
 
+/* what's here: one tile per section */
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line)}
+.tile{display:flex;flex-direction:column;gap:10px;padding:clamp(24px,3vw,40px) clamp(16px,2vw,28px) clamp(20px,2vw,28px);border-right:1px solid var(--line);position:relative;transition:background .4s}
+.tile:first-child{padding-left:0}
+.tile:last-child{border-right:0}
+.tile:hover{background:rgba(243,239,231,.03)}
+.tile b{font:400 clamp(34px,3.6vw,56px)/1 var(--serif);letter-spacing:-.02em}
+.tile b em{color:var(--soft)}
+.tile .mono{color:var(--soft)}
+.tile .cnt{color:var(--acc)}
+.tile .ar{margin-top:auto;padding-top:14px;color:var(--soft);transition:transform .4s var(--ease),color .3s}
+.tile:hover .ar{color:var(--acc);transform:translateX(6px)}
+.sec-p{color:var(--soft);max-width:46ch;margin:14px 0 0;font-size:17px}
+
+/* placeholder cards (recaps, albums) */
+.soon{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(14px,2vw,24px)}
+.ph-card{position:relative;overflow:hidden;border-radius:18px;aspect-ratio:16/10;background:var(--bg2);border:1px dashed rgba(243,239,231,.18);display:flex;flex-direction:column;justify-content:space-between;padding:clamp(16px,2vw,26px)}
+.ph-card.cover{border-style:solid;border-color:rgba(243,239,231,.14)}
+.ph-card.cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(.7) brightness(.45)}
+.ph-card>*{position:relative}
+.ph-card .yr{font:400 clamp(64px,8vw,120px)/.9 var(--serif);letter-spacing:-.04em;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;font-style:italic}
+.ph-card h3{margin:0;font:400 clamp(26px,2.6vw,38px)/1 var(--serif)}
+.ph-card p{margin:6px 0 0;color:var(--soft);font-size:14px}
+.ph-card .tag{position:static;display:flex;justify-content:flex-start}
+
+/* drone gallery */
+.dgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:clamp(12px,1.6vw,20px)}
+.dcard{position:relative;cursor:pointer;border-radius:14px;overflow:hidden;aspect-ratio:16/9;background:var(--bg2)}
+.dcard img,.dcard video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease),opacity .5s}
+.dcard video{opacity:0}
+.dcard.live video{opacity:1}
+.dcard:hover img,.dcard:hover video{transform:scale(1.06)}
+.dcard::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,9,11,0) 45%,rgba(8,9,11,.85) 100%);pointer-events:none}
+.dcard .glint{position:absolute;inset:0;z-index:2;border-radius:inherit;border:1px solid rgba(243,239,231,.14);pointer-events:none}
+.dcard .dc{position:absolute;inset:auto 0 0;z-index:3;padding:14px 16px}
+.dcard .dc strong{display:block;font:400 22px/1.1 var(--serif)}
+.dcard .dc span{color:rgba(243,239,231,.7);font-size:13px}
+.more{display:flex;justify-content:center;margin-top:clamp(24px,3vw,40px)}
+.ghost{border:1px solid var(--line);background:var(--bg2);border-radius:999px;padding:12px 22px;min-height:44px;cursor:pointer;font-weight:500;font-size:14px;transition:background .3s,color .3s}
+.ghost:hover{background:var(--ink);color:#120b05}
+.soon .card,.soon .card:nth-child(n){grid-column:auto;grid-row:auto}
+.soon .card .frame,.soon .card:nth-child(1) .frame{aspect-ratio:16/10;height:auto;min-height:0}
+.pvid video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000}
+
 /* reveal on scroll */
 .rv{opacity:0;transform:translateY(30px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
 .rv.in{opacity:1;transform:none}
@@ -220,10 +264,11 @@ dialog[open]{animation:dIn .5s var(--ease)}
  .card,.card:nth-child(n){grid-column:span 1;grid-row:auto}
  .card:nth-child(1){grid-column:1/-1}
  .card:nth-child(1) .frame{aspect-ratio:16/10;height:auto;min-height:0}
- .stats{grid-template-columns:1fr 1fr}
- .stat:nth-child(2){border-right:0}
- .stat:nth-child(3){padding-left:0}
- .stat:nth-child(n+3){border-top:1px solid var(--line);margin-top:24px}
+ .tiles{grid-template-columns:1fr 1fr}
+ .tile:nth-child(2){border-right:0}
+ .tile:nth-child(3){padding-left:0}
+ .tile:nth-child(n+3){border-top:1px solid var(--line)}
+ .soon{grid-template-columns:1fr 1fr}
  .row{grid-template-columns:40px 1fr 60px;gap:12px}
  .row .pl,.row .y{display:none}
  .about{grid-template-columns:1fr}
@@ -231,8 +276,11 @@ dialog[open]{animation:dIn .5s var(--ease)}
  .scroll{display:none}
 }
 @media (max-width:600px){
- .grid{grid-template-columns:1fr}
- .links a:not(:first-child){display:none}
+ .grid,.soon{grid-template-columns:1fr}
+ .brand{font-size:0;gap:0}
+ .links{overflow-x:auto;scrollbar-width:none;max-width:calc(100vw - 2*var(--pad) - 46px)}
+ .links::-webkit-scrollbar{display:none}
+ .links a{padding:8px 12px;white-space:nowrap}
  .now{min-width:100%}
  .title{font-size:24vw}
  .seg button{padding:10px 14px}
@@ -242,18 +290,19 @@ dialog[open]{animation:dIn .5s var(--ease)}
  *,*::before,*::after{animation:none!important;transition-duration:.01ms!important}
  html{scroll-behavior:auto}
  .rv,.card,.title .c{opacity:1;transform:none}
+ .dcard video{display:none}
 }
 </style>
 </head>
 <body>
-<div class="intro" id="intro" aria-hidden="true"><div class="n">Asif's Travels</div><div class="mono">Loading the films</div></div>
+<div class="intro" id="intro" aria-hidden="true"><div class="n">Asif's Archive</div><div class="mono">Loading</div></div>
 <div class="grain" aria-hidden="true"></div>
 <div class="cur" id="cur" aria-hidden="true"><span>Play</span></div>
 <div class="peek" id="peek" aria-hidden="true"><img alt=""></div>
 
 <header class="top" id="top">
- <a class="brand" href="#"><i>A</i>Asif's Travels</a>
- <nav class="links"><a href="#films">Films</a><a href="#index">Index</a><a href="#about">About</a></nav>
+ <a class="brand" href="#"><i>A</i>Asif's Archive</a>
+ <nav class="links"><a href="#films">Travel</a><a href="#recaps">Recaps</a><a href="#drone">Drone</a><a href="#photos">Photos</a><a href="#about">About</a></nav>
 </header>
 
 <section class="hero" id="hero" aria-label="Intro">
@@ -261,10 +310,10 @@ dialog[open]{animation:dIn .5s var(--ease)}
  <!-- Drone reel: clips listed in media/drone/clips.json play in rotation. With no clips, the film-still slideshow shows instead. -->
  <div class="reel" id="reel" aria-hidden="true"><video muted playsinline preload="auto"></video><video muted playsinline preload="auto"></video></div>
  <div class="hero-in">
-  <div class="kick mono">Short travel films · 2016 — 2026</div>
-  <h1 class="title" id="title"><span class="line"><span class="w">Asif's</span></span><span class="line"><em class="w">Travels</em></span></h1>
+  <div class="kick mono">Films · Recaps · Drone · Photos</div>
+  <h1 class="title" id="title"><span class="line"><span class="w">Asif's</span></span><span class="line"><em class="w">Archive</em></span></h1>
   <div class="hero-row">
-   <a class="cta" href="#films">Watch the films <b></b></a>
+   <a class="cta" href="#here">Take a look <b></b></a>
    <div class="now" aria-live="polite">
     <strong id="nowT"></strong>
     <div class="ticks" id="ticks"></div>
@@ -276,27 +325,43 @@ dialog[open]{animation:dIn .5s var(--ease)}
 
 <div class="marq" aria-hidden="true"><div class="tr" id="marq"></div></div>
 
-<section class="sec" aria-label="At a glance">
- <div class="head rv"><p class="intro-p">Ten years of trips, <em>cut into short films.</em> Mountains, cities, stadiums, family, and long drives in between.</p></div>
- <div class="stats rv" id="stats">
-  <div class="stat"><b data-n="8">0</b><span class="mono">Films</span></div>
-  <div class="stat"><b data-n="41">0</b><span class="mono">Minutes of footage</span></div>
-  <div class="stat"><b data-n="6">0</b><span class="mono">Countries</span></div>
-  <div class="stat"><b data-n="10">0<sup>yrs</sup></b><span class="mono">2016 to 2026</span></div>
+<section class="sec" id="here" aria-label="What's here">
+ <div class="head rv"><p class="intro-p">Trips, years, the view from above, <em>and the photos in between.</em> A work in progress.</p></div>
+ <div class="tiles rv">
+  <a class="tile" href="#films"><span class="mono">01</span><b>Travel <em>films</em></b><span class="mono cnt" id="cntFilms"></span><span class="ar" aria-hidden="true">→</span></a>
+  <a class="tile" href="#recaps"><span class="mono">02</span><b>Year <em>recaps</em></b><span class="mono cnt">Coming soon</span><span class="ar" aria-hidden="true">→</span></a>
+  <a class="tile" href="#drone"><span class="mono">03</span><b>From <em>above</em></b><span class="mono cnt" id="cntDrone">Drone clips</span><span class="ar" aria-hidden="true">→</span></a>
+  <a class="tile" href="#photos"><span class="mono">04</span><b>Photo <em>albums</em></b><span class="mono cnt">Coming soon</span><span class="ar" aria-hidden="true">→</span></a>
  </div>
 </section>
 
 <section class="sec" id="films" style="padding-top:0">
  <div class="head rv">
-  <div><span class="mono">01 — The collection</span><h2>The <em>Films</em></h2></div>
+  <div><span class="mono">01 — Travel</span><h2>Travel <em>films</em></h2><p class="sec-p">Short films from my trips. More are on the way as I work through the backlog.</p></div>
   <div class="seg" id="seg" role="group" aria-label="Filter by year"></div>
  </div>
  <div class="grid" id="grid"></div>
 </section>
 
 <section class="sec" id="index" style="padding-top:0">
- <div class="head rv"><div><span class="mono">02 — Index</span><h2>Every <em>trip</em></h2></div></div>
+ <div class="head rv"><div><span class="mono">01 — Travel · Index</span><h2>Every <em>trip</em></h2></div></div>
  <div class="list rv" id="list"></div>
+</section>
+
+<section class="sec" id="recaps" style="padding-top:0">
+ <div class="head rv"><div><span class="mono">02 — Recaps</span><h2>Year <em>recaps</em></h2><p class="sec-p">One video per year: everything I did, cut together.</p></div></div>
+ <div class="soon rv" id="recapGrid"></div>
+</section>
+
+<section class="sec" id="drone" style="padding-top:0">
+ <div class="head rv"><div><span class="mono">03 — Drone</span><h2>From <em>above</em></h2><p class="sec-p">Drone clips from my trips. Hover to preview, click to watch.</p></div></div>
+ <div class="dgrid rv" id="dgrid"></div>
+ <div class="more" id="dmoreWrap" hidden><button class="ghost" id="dmore" type="button">Show all clips</button></div>
+</section>
+
+<section class="sec" id="photos" style="padding-top:0">
+ <div class="head rv"><div><span class="mono">04 — Photos</span><h2>Photo <em>albums</em></h2><p class="sec-p">The best photos from each trip and year. Albums are being picked now.</p></div></div>
+ <div class="soon rv" id="albumGrid"></div>
 </section>
 
 <section class="sec" id="about" style="padding-top:0">
@@ -305,28 +370,28 @@ dialog[open]{animation:dIn .5s var(--ease)}
    <svg class="badge" viewBox="0 0 100 100" aria-hidden="true"><defs><path id="circ" d="M50,50 m-38,0 a38,38 0 1,1 76,0 a38,38 0 1,1 -76,0"/></defs><text><textPath href="#circ">Filmed · Edited · Asif Chowdhury ·</textPath></text></svg>
   </div>
   <div class="rv">
-   <span class="mono" style="color:var(--soft)">03 — Behind the camera</span>
+   <span class="mono" style="color:var(--soft)">05 — Behind the camera</span>
    <h2>Hi, I'm <em>Asif.</em></h2>
-   <p>I film the places I go and cut them into short videos. This is where they all live.</p>
-   <p>Pick a film and it plays right here.</p>
+   <p>I've been filming my trips and my years for a long time. This is where all of it lives: travel films, year recaps, drone footage and photos.</p>
+   <p>It's a work in progress. New films, recaps and albums get added as I finish them.</p>
    <a class="cta" href="#films" style="margin-top:12px">Start watching <b></b></a>
   </div>
  </div>
 </section>
 
 <footer>
- <p class="big" aria-hidden="true">Asif's <em>Travels</em></p>
- <div class="fbar mono"><span>Filmed and edited by Asif Chowdhury</span><span>© <span id="yr"></span></span><a href="#">Back to top ↑</a></div>
+ <p class="big" aria-hidden="true">Asif's <em>Archive</em></p>
+ <div class="fbar mono"><span>Filmed, edited and shot by Asif Chowdhury</span><span>© <span id="yr"></span></span><a href="#">Back to top ↑</a></div>
 </footer>
 
-<dialog id="dlg" aria-label="Film player">
+<dialog id="dlg" aria-label="Video player">
  <div class="pbg" id="pbg"></div>
  <button class="ib x" id="dX" type="button" aria-label="Close">✕</button>
  <div class="pwrap">
   <div class="pvid" id="pvid"></div>
   <div class="pinfo">
    <div><span class="mono" id="pMeta" style="color:var(--acc)"></span><h3 id="pT"></h3><p id="pD"></p></div>
-   <div class="pnav"><button class="ib" id="pPrev" type="button" aria-label="Previous film">←</button><button class="ib" id="pNext" type="button" aria-label="Next film">→</button></div>
+   <div class="pnav"><button class="ib" id="pPrev" type="button" aria-label="Previous">←</button><button class="ib" id="pNext" type="button" aria-label="Next">→</button></div>
   </div>
  </div>
 </dialog>
@@ -344,7 +409,19 @@ const films=[
  {id:'pnw-2017',t:'Pacific Northwest 2017',y:2017,dur:'2:30',where:'Northern California, Oregon and Washington',d:'A road trip up the West Coast to Seattle.',yt:'tHmJX9xXOfA'},
  {id:'europe-2016',t:'Europe 2016',y:2016,dur:'9:30',where:'Switzerland and Germany',d:'A summer trip to Europe.',yt:'AxOVIaAfpw0'}
 ];
-const places=['Switzerland','Barcelona','Dhaka','Seattle','Lisbon','Austin','Germany','Atlanta','Madrid','Houston','Oregon','Suagazi','Centerville'];
+const places=['Travel films','Switzerland','Barcelona','Year recaps','Dhaka','Seattle','Drone','Lisbon','Austin','Photo albums','Sonargaon','Atlanta','Madrid','Houston','Oregon','Suagazi','Centerville'];
+// Year recaps: add yt (YouTube id) and dur when a recap is ready; until then it shows as a placeholder card.
+const recaps=[
+ {y:2026,note:'In the works'},
+ {y:2022,note:'Coming soon'},
+ {y:2021,note:'Coming soon'}
+];
+// Photo albums: add a cover image and a link when an album is ready.
+const albums=[
+ {t:'Bangladesh 2026',cover:'media/drone/bd-01.jpg',note:'Coming soon'},
+ {t:'Farm 2026',cover:'thumbs/farm-2026.jpg',note:'Coming soon'},
+ {t:'More albums',note:'On the way'}
+];
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches,FINE=matchMedia('(hover:hover) and (pointer:fine)').matches;
 const pad=n=>String(n).padStart(2,'0');
@@ -410,13 +487,17 @@ const top=$('top');addEventListener('scroll',()=>top.classList.toggle('solid',sc
 /* marquee */
 const mq=places.map(p=>`<span>${esc(p)}</span>`).join('');$('marq').innerHTML=mq+mq;
 
-/* counters */
-const count=el=>{const n=+el.dataset.n,sup=el.querySelector('sup'),t0=performance.now(),D=RM?0:1600;
- const step=t=>{const k=D?Math.min(1,(t-t0)/D):1,e=1-Math.pow(1-k,4);el.firstChild.nodeValue=Math.round(n*e);if(k<1)requestAnimationFrame(step)};
- if(!sup)el.textContent='0';requestAnimationFrame(step)};
+/* section counts */
+$('cntFilms').textContent=films.length+' films';
+
+/* recaps + albums (placeholders until each is ready) */
+$('recapGrid').innerHTML=recaps.map(r=>r.yt
+ ?`<article class="card in" data-recap="${r.y}" tabindex="0" role="button" aria-label="Play ${r.y} recap" style="grid-column:auto"><div class="frame"><img src="thumbs/recap-${r.y}.jpg" alt="${r.y} recap"><span class="glint"></span><div class="cap"><div><h3>${r.y}</h3><p>Year recap</p></div><span class="pbtn" aria-hidden="true"></span></div></div></article>`
+ :`<div class="ph-card"><div class="tag mono"><span>${esc(r.note)}</span></div><div><div class="yr">${r.y}</div><p>Year recap</p></div></div>`).join('');
+$('albumGrid').innerHTML=albums.map(a=>`<div class="ph-card${a.cover?' cover':''}">${a.cover?`<img src="${a.cover}" alt="" loading="lazy">`:''}<div class="tag mono"><span>${esc(a.note)}</span></div><div><h3>${esc(a.t)}</h3><p>Photo album</p></div></div>`).join('');
 
 /* reveal on scroll */
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add('in');if(e.target.id==='stats')e.target.querySelectorAll('b').forEach(count);io.unobserve(e.target)}),{threshold:.15,rootMargin:'0px 0px -5% 0px'});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add('in');io.unobserve(e.target)}),{threshold:.15,rootMargin:'0px 0px -5% 0px'});
 document.querySelectorAll('.rv').forEach(el=>io.observe(el));
 
 /* filter + grid */
@@ -448,7 +529,7 @@ if(FINE&&!RM){
  addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY});
  (function loop(){cx+=(mx-cx)*.22;cy+=(my-cy)*.22;px+=(mx-px)*.12;py+=(my-py)*.12;
   cur.style.transform=`translate(${cx}px,${cy}px)`;peek.style.left=px+'px';peek.style.top=py+'px';requestAnimationFrame(loop)})();
- document.addEventListener('pointerover',e=>{const t=e.target.closest('.card,.row');cur.classList.toggle('big',!!t);
+ document.addEventListener('pointerover',e=>{const t=e.target.closest('.card,.row,.dcard');cur.classList.toggle('big',!!t);
   const r=e.target.closest('.row');if(r){pimg.src=`thumbs/${r.dataset.id}.jpg`;peek.classList.add('on')}else peek.classList.remove('on')});
  $('grid').addEventListener('pointermove',e=>{const f=e.target.closest('.frame');if(!f)return;const b=f.getBoundingClientRect(),x=(e.clientX-b.left)/b.width,y=(e.clientY-b.top)/b.height;
   f.style.setProperty('--ry',(x-.5)*8+'deg');f.style.setProperty('--rx',(.5-y)*8+'deg');f.style.setProperty('--mx',x*100+'%');f.style.setProperty('--my',y*100+'%')});
@@ -459,20 +540,56 @@ if(FINE&&!RM){
 if(!RM){const ai=$('aboutImg');addEventListener('scroll',()=>{const b=ai.parentNode.getBoundingClientRect();if(b.bottom<0||b.top>innerHeight)return;ai.style.setProperty('--py',((b.top/innerHeight)-.5)*-60-40+'px')},{passive:true})}
 
 /* player */
-const dlg=$('dlg');let ci=0;
+const dlg=$('dlg');let ci=0,mode='film',clips=[];
+const openDlg=()=>{if(!dlg.open){dlg.showModal?dlg.showModal():dlg.setAttribute('open','');document.documentElement.style.overflow='hidden'}};
+function playClip(i){
+ mode='clip';ci=(i+clips.length)%clips.length;const c=clips[ci];
+ $('pbg').style.backgroundImage=`url(${c.poster})`;
+ $('pvid').innerHTML=`<video src="${c.src}" poster="${c.poster}" autoplay loop muted playsinline controls></video>`;
+ $('pMeta').textContent=`Drone · ${pad(ci+1)} / ${pad(clips.length)}`;$('pT').textContent=c.title||'';$('pD').textContent=c.where||'';
+ openDlg();
+}
+function step(d){mode==='clip'?playClip(ci+d):play(films[(ci+d+films.length)%films.length].id)}
 function play(id){
- ci=films.findIndex(f=>f.id===id);if(ci<0)return;const f=films[ci];
+ mode='film';ci=films.findIndex(f=>f.id===id);if(ci<0)return;const f=films[ci];
  $('pbg').style.backgroundImage=`url(thumbs/${f.id}.jpg)`;
  $('pvid').innerHTML=`<iframe src="https://www.youtube.com/embed/${f.yt}?autoplay=1&rel=0&playsinline=1&modestbranding=1" title="${esc(f.t)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>`;
  $('pMeta').textContent=`${pad(ci+1)} / ${pad(films.length)} · ${f.y} · ${f.dur}`;$('pT').textContent=f.t;$('pD').textContent=`${f.where}. ${f.d}`;
- if(!dlg.open){dlg.showModal?dlg.showModal():dlg.setAttribute('open','');document.documentElement.style.overflow='hidden'}
+ openDlg();
 }
-const pickEl=e=>e.target.closest('.card,.row');
-document.addEventListener('click',e=>{const t=pickEl(e);if(t)play(t.dataset.id)});
-document.addEventListener('keydown',e=>{const t=pickEl(e);if(t&&(e.key==='Enter'||e.key===' ')){e.preventDefault();play(t.dataset.id)}
- if(dlg.open&&e.key==='ArrowRight')play(films[(ci+1)%films.length].id);if(dlg.open&&e.key==='ArrowLeft')play(films[(ci-1+films.length)%films.length].id)});
-$('pNext').addEventListener('click',()=>play(films[(ci+1)%films.length].id));
-$('pPrev').addEventListener('click',()=>play(films[(ci-1+films.length)%films.length].id));
+function playRecap(y){
+ const r=recaps.find(x=>x.y===y);if(!r||!r.yt)return;mode='recap';
+ $('pbg').style.backgroundImage=`url(thumbs/recap-${r.y}.jpg)`;
+ $('pvid').innerHTML=`<iframe src="https://www.youtube.com/embed/${r.yt}?autoplay=1&rel=0&playsinline=1&modestbranding=1" title="${r.y} recap" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>`;
+ $('pMeta').textContent=`Year recap${r.dur?' · '+r.dur:''}`;$('pT').textContent=String(r.y);$('pD').textContent='';
+ openDlg();
+}
+const pickEl=e=>e.target.closest('.card,.row,.dcard');
+const act=t=>{if(t.dataset.recap)playRecap(+t.dataset.recap);else if(t.dataset.clip)playClip(+t.dataset.clip);else play(t.dataset.id)};
+document.addEventListener('click',e=>{const t=pickEl(e);if(t)act(t)});
+document.addEventListener('keydown',e=>{const t=pickEl(e);if(t&&(e.key==='Enter'||e.key===' ')){e.preventDefault();act(t)}
+ if(dlg.open&&mode!=='recap'&&e.key==='ArrowRight')step(1);if(dlg.open&&mode!=='recap'&&e.key==='ArrowLeft')step(-1)});
+$('pNext').addEventListener('click',()=>{if(mode!=='recap')step(1)});
+$('pPrev').addEventListener('click',()=>{if(mode!=='recap')step(-1)});
+
+/* drone gallery: same list as the home reel (media/drone/clips.json) */
+const DSHOW=9;
+function drawDrone(all){
+ const list=all?clips:clips.slice(0,DSHOW);
+ $('dgrid').innerHTML=list.map((c,i)=>`<div class="dcard" data-clip="${i}" tabindex="0" role="button" aria-label="Play ${esc(c.title||'drone clip')}"><img src="${c.poster}" alt="${esc(c.title||'')}" loading="lazy"><span class="glint"></span><div class="dc"><strong>${esc(c.title||'')}</strong><span>${esc(c.where||'')}</span></div></div>`).join('');
+ $('dmoreWrap').hidden=all||clips.length<=DSHOW;
+}
+fetch('media/drone/clips.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():[]).then(c=>{
+ clips=c;if(!c.length)return;$('cntDrone').textContent=c.length+' drone clips';drawDrone(false);
+}).catch(()=>{});
+$('dmore').addEventListener('click',()=>drawDrone(true));
+if(FINE&&!RM){
+ $('dgrid').addEventListener('pointerover',e=>{const d=e.target.closest('.dcard');if(!d||d.contains(e.relatedTarget))return;
+  let v=d.querySelector('video');if(!v){v=document.createElement('video');v.muted=true;v.loop=true;v.playsInline=true;v.preload='auto';v.src=clips[+d.dataset.clip].src;d.insertBefore(v,d.querySelector('.glint'))}
+  v.play().then(()=>d.classList.add('live')).catch(()=>{})});
+ $('dgrid').addEventListener('pointerout',e=>{const d=e.target.closest('.dcard');if(!d||d.contains(e.relatedTarget))return;
+  d.classList.remove('live');const v=d.querySelector('video');if(v)v.pause()});
+}
 $('dX').addEventListener('click',()=>dlg.close());
 dlg.addEventListener('click',e=>{if(e.target===dlg||e.target.classList.contains('pwrap'))dlg.close()});
 dlg.addEventListener('close',()=>{$('pvid').innerHTML='';document.documentElement.style.overflow=''});
