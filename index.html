@@ -386,7 +386,7 @@ addEventListener('load',()=>setTimeout(go,RM?0:450));setTimeout(go,2500);
 /* hero slideshow of film stills (shown until the drone reel starts) */
 const order=['europe-2016','europe-2017','pnw-2017','texas-summer-2021','bangladesh-2018','farm-2026','texas-winter-2021','atlanta-2017'].map(id=>films.find(f=>f.id===id));
 const SLIDE=6000;
-$('slides').innerHTML=order.map(f=>`<div data-bg="thumbs/${f.id}.jpg"></div>`).join('');
+$('slides').innerHTML=order.map(f=>`<div data-bg="thumbs/${f.id}.jpg?v=3"></div>`).join('');
 $('ticks').innerHTML=order.map(()=>'<i></i>').join('');
 $('ticks').style.setProperty('--dur',SLIDE+'ms');
 const sl=[...$('slides').children],tk=[...$('ticks').children];let si=-1,timer;
@@ -452,7 +452,7 @@ const movePill=()=>{const b=$('seg').querySelector('[aria-pressed=true]');$('pil
 function draw(){
  const list=films.filter(f=>pick==='All'||(f.ys||[f.y]).includes(pick)).sort((a,b)=>!!a.soon-!!b.soon);
  $('grid').innerHTML=list.map((f,i)=>f.soon?`<div class="ph-card rv in"><div class="tag mono"><span>${esc(f.soon)}</span></div><div><div class="yr">${esc(f.t)}</div><p>${esc(f.d)}</p></div></div>`:`<article class="card" data-id="${f.id}" tabindex="0" role="button" aria-label="Play ${esc(f.t)}">
-  <div class="frame"><img src="thumbs/${f.id}.jpg" alt="Still from ${esc(f.t)}" loading="${i<3?'eager':'lazy'}"><span class="glint"></span>
+  <div class="frame"><img src="thumbs/${f.id}.jpg?v=3" alt="Still from ${esc(f.t)}" loading="${i<3?'eager':'lazy'}"><span class="glint"></span>
    <div class="tag mono"><span>${pad(vids.indexOf(f)+1)} / ${yl(f)}</span><span>${f.dur}</span></div>
    <div class="cap"><div><h3>${esc(f.t)}</h3><p>${esc(f.where)}</p></div><span class="pbtn" aria-hidden="true"></span></div>
   </div><p class="desc">${esc(f.d)}</p></article>`).join('');
@@ -475,7 +475,7 @@ if(FINE&&!RM){
  (function loop(){cx+=(mx-cx)*.22;cy+=(my-cy)*.22;px+=(mx-px)*.12;py+=(my-py)*.12;
   cur.style.transform=`translate(${cx}px,${cy}px)`;peek.style.left=px+'px';peek.style.top=py+'px';requestAnimationFrame(loop)})();
  document.addEventListener('pointerover',e=>{const t=e.target.closest('.card,.row');cur.classList.toggle('big',!!t);
-  const r=e.target.closest('.row');if(r){pimg.src=`thumbs/${r.dataset.id}.jpg`;peek.classList.add('on')}else peek.classList.remove('on')});
+  const r=e.target.closest('.row');if(r){pimg.src=`thumbs/${r.dataset.id}.jpg?v=3`;peek.classList.add('on')}else peek.classList.remove('on')});
  $('grid').addEventListener('pointermove',e=>{const f=e.target.closest('.frame');if(!f)return;const b=f.getBoundingClientRect(),x=(e.clientX-b.left)/b.width,y=(e.clientY-b.top)/b.height;
   f.style.setProperty('--ry',(x-.5)*8+'deg');f.style.setProperty('--rx',(.5-y)*8+'deg');f.style.setProperty('--mx',x*100+'%');f.style.setProperty('--my',y*100+'%')});
  $('grid').addEventListener('pointerout',e=>{const f=e.target.closest('.frame');if(f&&!f.contains(e.relatedTarget)){f.style.setProperty('--rx','0deg');f.style.setProperty('--ry','0deg')}});
@@ -490,7 +490,7 @@ const openDlg=()=>{if(!dlg.open){dlg.showModal?dlg.showModal():dlg.setAttribute(
 const step=d=>play(vids[(ci+d+vids.length)%vids.length].id);
 function play(id){
  ci=vids.findIndex(f=>f.id===id);if(ci<0)return;const f=vids[ci];
- $('pbg').style.backgroundImage=`url(thumbs/${f.id}.jpg)`;
+ $('pbg').style.backgroundImage=`url(thumbs/${f.id}.jpg?v=3)`;
  $('pvid').innerHTML=`<iframe src="https://www.youtube.com/embed/${f.yt}?autoplay=1&rel=0&playsinline=1&modestbranding=1" title="${esc(f.t)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>`;
  $('pMeta').textContent=`${pad(ci+1)} / ${pad(vids.length)} · ${yl(f)} · ${f.dur}`;$('pT').textContent=f.t;$('pD').textContent=`${f.where}. ${f.d}`;
  openDlg();
