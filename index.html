@@ -187,6 +187,33 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--acc);outline-offset
 .badge text{font:500 10.5px var(--mono);letter-spacing:.2em;fill:var(--ink);text-transform:uppercase}
 @keyframes spin{to{transform:rotate(360deg)}}
 
+/* photo albums */
+.albums{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:clamp(14px,2vw,24px)}
+.alb{position:relative;aspect-ratio:4/3;border-radius:18px;overflow:hidden;cursor:pointer;background:var(--bg2);border:1px solid var(--line)}
+.alb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.04);transition:transform 1.2s var(--ease)}
+.alb:hover img{transform:scale(1.12)}
+.alb::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,9,11,0) 45%,rgba(8,9,11,.85))}
+.alb .cap h3{font-size:clamp(30px,3vw,44px)}
+.ag{position:fixed;inset:0;z-index:60;background:var(--bg);overflow-y:auto;overscroll-behavior:contain;opacity:0;visibility:hidden;transition:opacity .4s,visibility .4s}
+.ag.on{opacity:1;visibility:visible}
+.ag-top{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px var(--pad);background:rgba(8,9,11,.7);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+.ag-top h3{margin:0;font:400 clamp(26px,3vw,40px)/1 var(--serif)}
+.ag-top p{margin:4px 0 0;color:var(--soft);font-size:14px}
+.masonry{columns:3 300px;column-gap:12px;padding:20px var(--pad) 60px}
+.masonry button{display:block;width:100%;margin:0 0 12px;padding:0;border:0;border-radius:10px;overflow:hidden;background:var(--bg2);cursor:zoom-in;break-inside:avoid}
+.masonry img{width:100%;height:auto;transition:transform .8s var(--ease),opacity .6s;opacity:0}
+.masonry img.ld{opacity:1}
+.masonry button:hover img{transform:scale(1.04)}
+.lb{position:fixed;inset:0;z-index:70;background:rgba(4,4,5,.97);display:grid;place-items:center;opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s;touch-action:pan-y}
+.lb.on{opacity:1;visibility:visible}
+.lb img{max-width:94vw;max-height:86dvh;object-fit:contain;border-radius:6px;box-shadow:0 30px 100px rgba(0,0,0,.6)}
+.lb .ib{position:absolute}
+.lb .lp{left:clamp(8px,2vw,24px);top:50%;transform:translateY(-50%)}
+.lb .ln{right:clamp(8px,2vw,24px);top:50%;transform:translateY(-50%)}
+.lb .lx{top:clamp(10px,2vw,20px);right:clamp(10px,2vw,20px)}
+.lb .lc{position:absolute;bottom:clamp(12px,2vw,22px);left:50%;transform:translateX(-50%);color:var(--soft)}
+@media (max-width:600px){.lb .lp,.lb .ln{display:none}.masonry{columns:2;column-gap:8px}.masonry button{margin-bottom:8px}}
+
 /* footer */
 footer{padding:clamp(56px,8vw,96px) var(--pad) 28px;border-top:1px solid var(--line);overflow:hidden}
 .big{font:400 clamp(56px,13.5vw,260px)/.85 var(--serif);letter-spacing:-.05em;margin:0 0 clamp(28px,4vw,48px);white-space:nowrap;color:transparent;-webkit-text-stroke:1px rgba(243,239,231,.35);transition:color .8s}
@@ -272,7 +299,7 @@ dialog[open]{animation:dIn .5s var(--ease)}
 
 <header class="top" id="top">
  <a class="brand" href="#"><i>A</i>Asif Chowdhury</a>
- <nav class="links"><a href="#films">Videos</a><a href="#about">About</a></nav>
+ <nav class="links"><a href="#films">Videos</a><a href="#photos" id="navPhotos" hidden>Photos</a><a href="#about">About</a></nav>
 </header>
 
 <section class="hero" id="hero" aria-label="Intro">
@@ -306,13 +333,18 @@ dialog[open]{animation:dIn .5s var(--ease)}
  <div class="list rv" id="list"></div>
 </section>
 
+<section class="sec" id="photos" style="padding-top:0" hidden>
+ <div class="head rv"><div><span class="mono">02 — Photos</span><h2>Photo <em>albums</em></h2></div></div>
+ <div class="albums rv" id="albums"></div>
+</section>
+
 <section class="sec" id="about" style="padding-top:0">
  <div class="about">
   <div class="ph rv"><img src="hero.jpg" alt="Asif smiling on a tree-lined path" loading="lazy" id="aboutImg">
    <svg class="badge" viewBox="0 0 100 100" aria-hidden="true"><defs><path id="circ" d="M50,50 m-38,0 a38,38 0 1,1 76,0 a38,38 0 1,1 -76,0"/></defs><text><textPath href="#circ">Filmed · Edited · Asif Chowdhury ·</textPath></text></svg>
   </div>
   <div class="rv">
-   <span class="mono" style="color:var(--soft)">02 — Behind the camera</span>
+   <span class="mono" style="color:var(--soft)"><span id="aboutNo">02</span> — Behind the camera</span>
    <h2>Hi, I'm <em>Asif.</em></h2>
    <p>I've been filming my life for a long time: trips, school, and everything in between. This is where it all lives.</p>
    <p>It's a work in progress. New videos and photos get added as I finish them.</p>
@@ -325,6 +357,18 @@ dialog[open]{animation:dIn .5s var(--ease)}
  <p class="big" aria-hidden="true">Asif <em>Chowdhury</em></p>
  <div class="fbar mono"><span>Filmed and edited by Asif Chowdhury</span><span>© <span id="yr"></span></span><a href="#">Back to top ↑</a></div>
 </footer>
+
+<div class="ag" id="ag" role="dialog" aria-modal="true" aria-labelledby="agT" aria-hidden="true">
+ <div class="ag-top"><div><h3 id="agT"></h3><p id="agP"></p></div><button class="ib" id="agX" type="button" aria-label="Close album">✕</button></div>
+ <div class="masonry" id="agGrid"></div>
+</div>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Photo viewer" aria-hidden="true">
+ <img id="lbImg" alt="">
+ <button class="ib lp" id="lbP" type="button" aria-label="Previous photo">←</button>
+ <button class="ib ln" id="lbN" type="button" aria-label="Next photo">→</button>
+ <button class="ib lx" id="lbX" type="button" aria-label="Close photo">✕</button>
+ <span class="lc mono" id="lbC"></span>
+</div>
 
 <dialog id="dlg" aria-label="Video player">
  <div class="pbg" id="pbg"></div>
@@ -482,6 +526,37 @@ $('pPrev').addEventListener('click',()=>step(-1));
 $('dX').addEventListener('click',()=>dlg.close());
 dlg.addEventListener('click',e=>{if(e.target===dlg||e.target.classList.contains('pwrap'))dlg.close()});
 dlg.addEventListener('close',()=>{$('pvid').innerHTML='';document.documentElement.style.overflow=''});
+
+/* photo albums: media/photos/albums.json lists albums; each album.json lists its photos */
+let album=null,li=0;
+const lock=on=>{document.documentElement.style.overflow=on?'hidden':''};
+fetch('media/photos/albums.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():[]).then(list=>{
+ if(!list.length)return;
+ $('photos').hidden=false;$('navPhotos').hidden=false;$('aboutNo').textContent='03';
+ $('albums').innerHTML=list.map(a=>`<article class="alb" data-album="${esc(a.json)}" tabindex="0" role="button" aria-label="Open album ${esc(a.title)}"><img src="${esc(a.cover)}" alt="" loading="lazy"><div class="tag mono"><span>${a.count||''} photos</span></div><div class="cap"><div><h3>${esc(a.title)}</h3><p>${esc(a.place||'')}</p></div><span class="pbtn" aria-hidden="true" style="display:none"></span></div></article>`).join('');
+ const openA=el=>fetch(el.dataset.album+'?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(a=>{
+  album=a;$('agT').textContent=a.title;$('agP').textContent=`${a.place||''} · ${a.photos.length} photos`;
+  $('agGrid').innerHTML=a.photos.map((ph,i)=>`<button type="button" data-i="${i}" aria-label="Open photo ${i+1}"><img src="${esc(ph.thumb)}" width="${ph.w||''}" height="${ph.h||''}" alt="" loading="lazy" onload="this.classList.add('ld')"></button>`).join('');
+  $('ag').scrollTop=0;$('ag').classList.add('on');$('ag').setAttribute('aria-hidden','false');lock(true);$('agX').focus();
+ });
+ $('albums').addEventListener('click',e=>{const el=e.target.closest('.alb');if(el)openA(el)});
+ $('albums').addEventListener('keydown',e=>{const el=e.target.closest('.alb');if(el&&(e.key==='Enter'||e.key===' ')){e.preventDefault();openA(el)}});
+}).catch(()=>{});
+const closeAg=()=>{$('ag').classList.remove('on');$('ag').setAttribute('aria-hidden','true');lock(false)};
+$('agX').addEventListener('click',closeAg);
+const showPh=i=>{li=(i+album.photos.length)%album.photos.length;const ph=album.photos[li];$('lbImg').src=ph.src;$('lbC').textContent=`${li+1} / ${album.photos.length}`;
+ [1,-1].forEach(d=>{const n=album.photos[(li+d+album.photos.length)%album.photos.length];if(n)new Image().src=n.src})};
+const openLb=i=>{showPh(i);$('lb').classList.add('on');$('lb').setAttribute('aria-hidden','false')};
+const closeLb=()=>{$('lb').classList.remove('on');$('lb').setAttribute('aria-hidden','true')};
+$('agGrid').addEventListener('click',e=>{const b=e.target.closest('button');if(b)openLb(+b.dataset.i)});
+$('lbP').addEventListener('click',()=>showPh(li-1));$('lbN').addEventListener('click',()=>showPh(li+1));$('lbX').addEventListener('click',closeLb);
+$('lb').addEventListener('click',e=>{if(e.target===$('lb'))closeLb()});
+let sx=null;$('lb').addEventListener('touchstart',e=>{sx=e.touches[0].clientX},{passive:true});
+$('lb').addEventListener('touchend',e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx;sx=null;if(Math.abs(dx)>40)showPh(li+(dx<0?1:-1));else if(Math.abs(dx)<8&&e.target===$('lbImg'))showPh(li+1)},{passive:true});
+document.addEventListener('keydown',e=>{
+ if($('lb').classList.contains('on')){if(e.key==='ArrowRight')showPh(li+1);else if(e.key==='ArrowLeft')showPh(li-1);else if(e.key==='Escape')closeLb();return}
+ if($('ag').classList.contains('on')&&e.key==='Escape')closeAg();
+});
 }
 </script>
 </body>
