@@ -14,6 +14,13 @@
   "place": "Bangladesh"
  },
  {
+  "src": "media/drone/bd-13.mp4",
+  "poster": "media/drone/bd-13.jpg",
+  "title": "Train from above",
+  "where": "Dhaka, Bangladesh",
+  "place": "Bangladesh"
+ },
+ {
   "src": "media/drone/bd-03.mp4",
   "poster": "media/drone/bd-03.jpg",
   "title": "Parliament approach",
@@ -42,6 +49,13 @@
   "place": "Bangladesh"
  },
  {
+  "src": "media/drone/bd-14.mp4",
+  "poster": "media/drone/bd-14.jpg",
+  "title": "Blue train",
+  "where": "Dhaka, Bangladesh",
+  "place": "Bangladesh"
+ },
+ {
   "src": "media/drone/bd-07.mp4",
   "poster": "media/drone/bd-07.jpg",
   "title": "Rooftop orbit",
@@ -66,6 +80,13 @@
   "src": "media/drone/bd-10.mp4",
   "poster": "media/drone/bd-10.jpg",
   "title": "Parliament orbit",
+  "where": "Dhaka, Bangladesh",
+  "place": "Bangladesh"
+ },
+ {
+  "src": "media/drone/bd-15.mp4",
+  "poster": "media/drone/bd-15.jpg",
+  "title": "Train through the city",
   "where": "Dhaka, Bangladesh",
   "place": "Bangladesh"
  },
