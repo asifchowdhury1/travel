@@ -375,7 +375,7 @@ show(0);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)clearTimeout(timer);else if(!$('hero').classList.contains('has-video'))show(si)});
 
 /* drone reel: rotates through media/drone/clips.json (add more clips there later) */
-if(!RM)fetch('media/drone/clips.json',{cache:'no-cache'}).then(r=>r.ok?r.json():[]).then(clips=>{
+if(!RM)fetch('media/drone/clips.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():[]).then(clips=>{
  if(!clips.length)return;
  const V=[...$('reel').children];let front=-1,ri=-1,going=false,started=false,errs=0;
  const tks=[];
