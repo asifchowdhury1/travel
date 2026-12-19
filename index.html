@@ -266,8 +266,7 @@ dialog[open]{animation:dIn .5s var(--ease)}
   <div class="hero-row">
    <a class="cta" href="#films">Watch the films <b></b></a>
    <div class="now" aria-live="polite">
-    <span class="mono">Now showing</span>
-    <div><strong id="nowT"></strong><div class="where" id="nowW"></div></div>
+    <strong id="nowT"></strong>
     <div class="ticks" id="ticks"></div>
    </div>
   </div>
@@ -369,7 +368,7 @@ function show(n){
  const nx=sl[(si+1)%sl.length];if(!nx.style.backgroundImage)nx.style.backgroundImage=`url(${nx.dataset.bg})`;
  sl.forEach((x,i)=>x.classList.toggle('on',i===si));
  tk.forEach((x,i)=>{x.classList.remove('on');x.classList.toggle('done',i<si)});void tk[si].offsetWidth;tk[si].classList.add('on');
- $('nowT').textContent=order[si].t;$('nowW').textContent=order[si].where;
+ $('nowT').textContent=order[si].where;
  clearTimeout(timer);if(!RM)timer=setTimeout(()=>show(si+1),SLIDE);
 }
 show(0);
@@ -390,7 +389,7 @@ if(!RM)fetch('media/drone/clips.json',{cache:'no-cache'}).then(r=>r.ok?r.json():
    if(old)setTimeout(()=>{if(!old.classList.contains('on'))old.pause()},1400);
    if(!started){started=true;clearTimeout(timer);$('hero').classList.add('has-video');
     $('ticks').innerHTML=clips.map(()=>'<i></i>').join('');tks.push(...$('ticks').children)}
-   $('nowT').textContent=c.title||c.place||'Drone footage';$('nowW').textContent=c.where||'Drone footage';
+   $('nowT').textContent=c.where||c.place||'';
    tks.forEach((x,i)=>{x.classList.remove('on');x.classList.toggle('done',i<ri)});
    const t=tks[ri];t.style.setProperty('--dur',Math.max(1,(v.duration||8)-1.2)+'s');void t.offsetWidth;t.classList.add('on');
   }).catch(()=>{going=false})};
