@@ -1,0 +1,312 @@
+{
+ "title": "Qatar 2026",
+ "place": "Doha, Qatar",
+ "photos": [
+  {
+   "src": "media/photos/qatar-2026/001.jpg",
+   "thumb": "media/photos/qatar-2026/001-t.jpg",
+   "w": 1500,
+   "h": 2000
+  },
+  {
+   "src": "media/photos/qatar-2026/002.jpg",
+   "thumb": "media/photos/qatar-2026/002-t.jpg",
+   "w": 2000,
+   "h": 1500
+  },
+  {
+   "src": "media/photos/qatar-2026/003.jpg",
+   "thumb": "media/photos/qatar-2026/003-t.jpg",
+   "w": 1500,
+   "h": 2000
+  },
+  {
+   "src": "media/photos/qatar-2026/004.jpg",
+   "thumb": "media/photos/qatar-2026/004-t.jpg",
+   "w": 2000,
+   "h": 1500
+  },
+  {
+   "src": "media/photos/qatar-2026/005.jpg",
+   "thumb": "media/photos/qatar-2026/005-t.jpg",
+   "w": 1500,
+   "h": 2000
+  },
+  {
+   "src": "media/photos/qatar-2026/006.jpg",
+   "thumb": "media/photos/qatar-2026/006-t.jpg",
+   "w": 2000,
+   "h": 1500
+  },
+  {
+   "src": "media/photos/qatar-2026/007.jpg",
+   "thumb": "media/photos/qatar-2026/007-t.jpg",
+   "w": 2000,
+   "h": 1500
+  },
+  {
+   "src": "media/photos/qatar-2026/008.jpg",
+   "thumb": "media/photos/qatar-2026/008-t.jpg",
+   "w": 1500,
+   "h": 2000
+  },
+  {
+   "src": "media/photos/qatar-2026/009.jpg",
+   "thumb": "media/photos/qatar-2026/009-t.jpg",
+   "w": 2000,
+   "h": 1500
+  },
+  {
+   "src": "media/photos/qatar-2026/010.jpg",
+   "thumb": "media/photos/qatar-2026/010-t.jpg",
+   "w": 2000,
+   "h": 1500
+  },
+  {
+   "src": "media/photos/qatar-2026/011.jpg",
+   "thumb": "media/photos/qatar-2026/011-t.jpg",
+   "w": 2000,
+   "h": 1500
+  },
+  {
+   "src": "media/photos/qatar-2026/012.jpg",
+   "thumb": "media/photos/qatar-2026/012-t.jpg",
+   "w": 1500,
+   "h": 2000
+  },
+  {
+   "src": "media/photos/qatar-2026/013.jpg",
+   "thumb": "media/photos/qatar-2026/013-t.jpg",
+   "w": 1500,
+   "h": 2000
+  },
+  {
+   "src": "media/photos/qatar-2026/014.jpg",
+   "thumb": "media/photos/qatar-2026/014-t.jpg",
+   "w": 2000,
+   "h": 1500
+  },
+  {
+   "src": "media/photos/qatar-2026/015.jpg",
+   "thumb": "media/photos/qatar-2026/015-t.jpg",
+   "w": 2000,
+   "h": 1500
+  },
+  {
+   "src": "media/photos/qatar-2026/016.jpg",
+   "thumb": "media/photos/qatar-2026/016-t.jpg",
+   "w": 2000,
+   "h": 1500
+  },
+  {
+   "src": "media/photos/qatar-2026/017.jpg",
+   "thumb": "media/photos/qatar-2026/017-t.jpg",
+   "w": 1500,
+   "h": 2000
+  },
+  {
+   "src": "media/photos/qatar-2026/018.jpg",
+   "thumb": "media/photos/qatar-2026/018-t.jpg",
+   "w": 1500,
+   "h": 2000
+  },
+  {
+   "src": "media/photos/qatar-2026/019.jpg",
+   "thumb": "media/photos/qatar-2026/019-t.jpg",
+   "w": 2000,
+   "h": 1500
+  },
+  {
+   "src": "media/photos/qatar-2026/020.jpg",
+   "thumb": "media/photos/qatar-2026/020-t.jpg",
+   "w": 2000,
+   "h": 1500
+  },
+  {
+   "src": "media/photos/qatar-2026/021.jpg",
+   "thumb": "media/photos/qatar-2026/021-t.jpg",
+   "w": 2000,
+   "h": 1500
+  },
+  {
+   "src": "media/photos/qatar-2026/022.jpg",
+   "thumb": "media/photos/qatar-2026/022-t.jpg",
+   "w": 2000,
+   "h": 1506
+  },
+  {
+   "src": "media/photos/qatar-2026/023.jpg",
+   "thumb": "media/photos/qatar-2026/023-t.jpg",
+   "w": 1500,
+   "h": 2000
+  },
+  {
+   "src": "media/photos/qatar-2026/024.jpg",
+   "thumb": "media/photos/qatar-2026/024-t.jpg",
+   "w": 2000,
+   "h": 1500
+  },
+  {
+   "src": "media/photos/qatar-2026/025.jpg",
+   "thumb": "media/photos/qatar-2026/025-t.jpg",
+   "w": 2000,
+   "h": 1500
+  },
+  {
+   "src": "media/photos/qatar-2026/026.jpg",
+   "thumb": "media/photos/qatar-2026/026-t.jpg",
+   "w": 2000,
+   "h": 1500
+  },
+  {
+   "src": "media/photos/qatar-2026/027.jpg",
+   "thumb": "media/photos/qatar-2026/027-t.jpg",
+   "w": 2000,
+   "h": 1500
+  },
+  {
+   "src": "media/photos/qatar-2026/028.jpg",
+   "thumb": "media/photos/qatar-2026/028-t.jpg",
+   "w": 2000,
+   "h": 1500
+  },
+  {
+   "src": "media/photos/qatar-2026/029.jpg",
+   "thumb": "media/photos/qatar-2026/029-t.jpg",
+   "w": 2000,
+   "h": 1500
+  },
+  {
+   "src": "media/photos/qatar-2026/030.jpg",
+   "thumb": "media/photos/qatar-2026/030-t.jpg",
+   "w": 1500,
+   "h": 2000
+  },
+  {
+   "src": "media/photos/qatar-2026/031.jpg",
+   "thumb": "media/photos/qatar-2026/031-t.jpg",
+   "w": 1500,
+   "h": 2000
+  },
+  {
+   "src": "media/photos/qatar-2026/032.jpg",
+   "thumb": "media/photos/qatar-2026/032-t.jpg",
+   "w": 2000,
+   "h": 1500
+  },
+  {
+   "src": "media/photos/qatar-2026/033.jpg",
+   "thumb": "media/photos/qatar-2026/033-t.jpg",
+   "w": 2000,
+   "h": 1500
+  },
+  {
+   "src": "media/photos/qatar-2026/034.jpg",
+   "thumb": "media/photos/qatar-2026/034-t.jpg",
+   "w": 2000,
+   "h": 1500
+  },
+  {
+   "src": "media/photos/qatar-2026/035.jpg",
+   "thumb": "media/photos/qatar-2026/035-t.jpg",
+   "w": 2000,
+   "h": 1506
+  },
+  {
+   "src": "media/photos/qatar-2026/036.jpg",
+   "thumb": "media/photos/qatar-2026/036-t.jpg",
+   "w": 1500,
+   "h": 2000
+  },
+  {
+   "src": "media/photos/qatar-2026/037.jpg",
+   "thumb": "media/photos/qatar-2026/037-t.jpg",
+   "w": 1500,
+   "h": 2000
+  },
+  {
+   "src": "media/photos/qatar-2026/038.jpg",
+   "thumb": "media/photos/qatar-2026/038-t.jpg",
+   "w": 2000,
+   "h": 1500
+  },
+  {
+   "src": "media/photos/qatar-2026/039.jpg",
+   "thumb": "media/photos/qatar-2026/039-t.jpg",
+   "w": 1506,
+   "h": 2000
+  },
+  {
+   "src": "media/photos/qatar-2026/040.jpg",
+   "thumb": "media/photos/qatar-2026/040-t.jpg",
+   "w": 2000,
+   "h": 1500
+  },
+  {
+   "src": "media/photos/qatar-2026/041.jpg",
+   "thumb": "media/photos/qatar-2026/041-t.jpg",
+   "w": 2000,
+   "h": 1500
+  },
+  {
+   "src": "media/photos/qatar-2026/042.jpg",
+   "thumb": "media/photos/qatar-2026/042-t.jpg",
+   "w": 2000,
+   "h": 1500
+  },
+  {
+   "src": "media/photos/qatar-2026/043.jpg",
+   "thumb": "media/photos/qatar-2026/043-t.jpg",
+   "w": 1500,
+   "h": 2000
+  },
+  {
+   "src": "media/photos/qatar-2026/044.jpg",
+   "thumb": "media/photos/qatar-2026/044-t.jpg",
+   "w": 1500,
+   "h": 2000
+  },
+  {
+   "src": "media/photos/qatar-2026/045.jpg",
+   "thumb": "media/photos/qatar-2026/045-t.jpg",
+   "w": 1500,
+   "h": 2000
+  },
+  {
+   "src": "media/photos/qatar-2026/046.jpg",
+   "thumb": "media/photos/qatar-2026/046-t.jpg",
+   "w": 2000,
+   "h": 1500
+  },
+  {
+   "src": "media/photos/qatar-2026/047.jpg",
+   "thumb": "media/photos/qatar-2026/047-t.jpg",
+   "w": 1500,
+   "h": 2000
+  },
+  {
+   "src": "media/photos/qatar-2026/048.jpg",
+   "thumb": "media/photos/qatar-2026/048-t.jpg",
+   "w": 2000,
+   "h": 1500
+  },
+  {
+   "src": "media/photos/qatar-2026/049.jpg",
+   "thumb": "media/photos/qatar-2026/049-t.jpg",
+   "w": 1500,
+   "h": 2000
+  },
+  {
+   "src": "media/photos/qatar-2026/050.jpg",
+   "thumb": "media/photos/qatar-2026/050-t.jpg",
+   "w": 2000,
+   "h": 1500
+  },
+  {
+   "src": "media/photos/qatar-2026/051.jpg",
+   "thumb": "media/photos/qatar-2026/051-t.jpg",
+   "w": 1500,
+   "h": 2000
+  }
+ ]
+}
