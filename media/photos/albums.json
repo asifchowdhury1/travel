@@ -8,6 +8,14 @@
   "json": "media/photos/sonargaon-2026/album.json"
  },
  {
+  "id": "saudi-arabia-2026",
+  "title": "Saudi Arabia 2026",
+  "place": "Saudi Arabia",
+  "cover": "media/photos/saudi-arabia-2026/140-t.jpg",
+  "count": 224,
+  "json": "media/photos/saudi-arabia-2026/album.json"
+ },
+ {
   "id": "qatar-2026",
   "title": "Qatar 2026",
   "place": "Doha, Qatar",
