@@ -285,12 +285,6 @@
    "h": 1280
   },
   {
-   "src": "media/photos/bangladesh-2026/047.jpg",
-   "thumb": "media/photos/bangladesh-2026/047-t.jpg",
-   "w": 1920,
-   "h": 1280
-  },
-  {
    "src": "media/photos/bangladesh-2026/048.jpg",
    "thumb": "media/photos/bangladesh-2026/048-t.jpg",
    "w": 1920,
@@ -549,20 +543,8 @@
    "h": 1333
   },
   {
-   "src": "media/photos/bangladesh-2026/106.jpg",
-   "thumb": "media/photos/bangladesh-2026/106-t.jpg",
-   "w": 2000,
-   "h": 1333
-  },
-  {
    "src": "media/photos/bangladesh-2026/107.jpg",
    "thumb": "media/photos/bangladesh-2026/107-t.jpg",
-   "w": 2000,
-   "h": 1333
-  },
-  {
-   "src": "media/photos/bangladesh-2026/108.jpg",
-   "thumb": "media/photos/bangladesh-2026/108-t.jpg",
    "w": 2000,
    "h": 1333
   },
@@ -1839,12 +1821,6 @@
    "h": 960
   },
   {
-   "src": "media/photos/bangladesh-2026/307.jpg",
-   "thumb": "media/photos/bangladesh-2026/307-t.jpg",
-   "w": 896,
-   "h": 1195
-  },
-  {
    "src": "media/photos/bangladesh-2026/308.jpg",
    "thumb": "media/photos/bangladesh-2026/308-t.jpg",
    "w": 1500,
@@ -2211,12 +2187,6 @@
    "h": 2000
   },
   {
-   "src": "media/photos/bangladesh-2026/369.jpg",
-   "thumb": "media/photos/bangladesh-2026/369-t.jpg",
-   "w": 1125,
-   "h": 2000
-  },
-  {
    "src": "media/photos/bangladesh-2026/370.jpg",
    "thumb": "media/photos/bangladesh-2026/370-t.jpg",
    "w": 2000,
@@ -2243,18 +2213,6 @@
   {
    "src": "media/photos/bangladesh-2026/374.jpg",
    "thumb": "media/photos/bangladesh-2026/374-t.jpg",
-   "w": 2000,
-   "h": 1333
-  },
-  {
-   "src": "media/photos/bangladesh-2026/375.jpg",
-   "thumb": "media/photos/bangladesh-2026/375-t.jpg",
-   "w": 2000,
-   "h": 1333
-  },
-  {
-   "src": "media/photos/bangladesh-2026/376.jpg",
-   "thumb": "media/photos/bangladesh-2026/376-t.jpg",
    "w": 2000,
    "h": 1333
   },
