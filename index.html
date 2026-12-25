@@ -76,11 +76,11 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--acc);outline-offset
 .kick{display:flex;align-items:center;gap:12px;color:rgba(243,239,231,.8);text-shadow:0 1px 10px rgba(0,0,0,.6);margin-bottom:clamp(10px,2vh,22px)}
 .kick::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--acc2);box-shadow:0 0 0 0 rgba(255,106,61,.6);animation:pulse 2s infinite}
 @keyframes pulse{70%{box-shadow:0 0 0 12px rgba(255,106,61,0)}100%{box-shadow:0 0 0 0 rgba(255,106,61,0)}}
-.title{margin:0;font:400 clamp(64px,15.5vw,250px)/.86 var(--serif);letter-spacing:-.035em}
+.title{margin:0;font:400 clamp(56px,13.5vw,220px)/.86 var(--serif);letter-spacing:-.035em}
 .title .w{display:inline-block;white-space:nowrap}
 .title em{font-style:italic;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.08em}
 .title .c{display:inline-block;transform:translateY(105%) rotate(6deg);opacity:0;transition:transform 1.2s var(--ease),opacity 1.2s var(--ease)}
-.title .line{display:block;overflow:hidden;padding-bottom:.06em}
+.title .line{display:block;overflow:hidden;padding-bottom:.2em;margin-bottom:-.14em}
 .ready .title .c{transform:none;opacity:1}
 .hero-row{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:24px;margin-top:clamp(16px,3vh,32px)}
 .cta{display:inline-flex;align-items:center;gap:14px;padding:8px 8px 8px 24px;border-radius:999px;background:var(--ink);color:#120b05;font-weight:600;transition:transform .4s var(--ease),background .3s}
@@ -280,7 +280,7 @@ dialog[open]{animation:dIn .5s var(--ease)}
  .links::-webkit-scrollbar{display:none}
  .links a{padding:8px 12px;white-space:nowrap}
  .now{min-width:100%}
- .title{font-size:19vw}
+ .title{font-size:16.5vw}
  .seg button{padding:10px 14px}
  .desc{font-size:14px}
 }
