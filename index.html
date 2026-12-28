@@ -6,7 +6,7 @@
 <title>Asif Chowdhury</title>
 <meta name="claude:search" content="Asif Chowdhury's personal site with his videos and photo albums. A full-screen drone reel shrinks into the letters of his name, then the page changes color with each video. Videos play in a pop-up, albums open full screen.">
 <meta name="description" content="Videos by Asif Chowdhury.">
-<meta name="theme-color" content="#f2906b">
+<meta name="theme-color" content="#2a53e8">
 <meta property="og:title" content="Asif Chowdhury">
 <meta property="og:description" content="Videos by Asif Chowdhury.">
 <meta property="og:type" content="website">
@@ -21,8 +21,8 @@
 <style>
 @font-face{font-family:"Mona Sans";src:url(fonts/mona-sans.woff2) format("woff2");font-weight:200 900;font-stretch:75% 125%;font-display:swap}
 /* --bg and --ink are registered as colors so the whole page can fade from one video's color to the next */
-@property --bg{syntax:"<color>";inherits:true;initial-value:#f2906b}
-@property --ink{syntax:"<color>";inherits:true;initial-value:#2b1020}
+@property --bg{syntax:"<color>";inherits:true;initial-value:#2a53e8}
+@property --ink{syntax:"<color>";inherits:true;initial-value:#ffffff}
 :root{--pad:max(18px,3.4vw);--ease:cubic-bezier(.2,.8,.2,1)}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
@@ -210,7 +210,7 @@ dialog::backdrop{background:none}
 </header>
 
 <main>
-<section class="hero" id="hero" data-c="farm-2026">
+<section class="hero" id="hero" data-c="open">
  <div class="pin">
   <div class="slides" id="slides" aria-hidden="true"></div>
   <!-- Home Reel: clips listed in media/drone/clips.json play in rotation. With no clips, a slideshow of video stills shows instead. -->
@@ -234,7 +234,7 @@ dialog::backdrop{background:none}
  <div class="grid" id="grid"></div>
 </section>
 
-<section class="sec" id="photos" data-c="brick" hidden>
+<section class="sec" id="photos" data-c="night" hidden>
  <div class="head"><h2>Photo albums</h2></div>
  <div id="albums"></div>
 </section>
@@ -275,21 +275,21 @@ dialog::backdrop{background:none}
 {
 // yt: each video's YouTube id. ys: every year a video covers (used by the year filter); yl: how its year is shown. c: page color and text color.
 const films=[
- {id:'farm-2026',c:['#f2906b','#2b1020'],t:'Farm 2026',y:2026,dur:'3:57',where:'Centerville, Texas',d:'A weekend with family at a farm in Centerville, Texas.',yt:'pqQzENzQh5M'},
+ {id:'farm-2026',c:['#c6c2f0','#1d1838'],t:'Farm 2026',y:2026,dur:'3:57',where:'Centerville, Texas',d:'A weekend with family at a farm in Centerville, Texas.',yt:'pqQzENzQh5M'},
  {id:'england-2024',c:['#a3caf0','#0f2440'],t:'England 2024',y:2024,dur:'2:59',where:'London, Cambridge and Manchester',d:'A trip to London, Cambridge and Manchester.',yt:'ln3u1tSvNAk'},
  {id:'senior-year',c:['#a3122b','#ffd84d'],t:'Senior Year',y:2022,ys:[2021,2022],yl:'2021–22',dur:'31:18',where:'High school, 2021–2022',d:'My senior year of high school, fall 2021 to spring 2022.',yt:'aJHG6NhfE04'},
- {id:'texas-summer-2021',c:['#f6c445','#33210a'],t:'Texas 2021 (Summer)',y:2021,dur:'4:01',where:'Austin, Houston and the farm',d:'A summer trip to Austin, Houston and the farm.',yt:'aH6li7iSCcg'},
+ {id:'texas-summer-2021',c:['#f8df52','#2b2408'],t:'Texas 2021 (Summer)',y:2021,dur:'4:01',where:'Austin, Houston and the farm',d:'A summer trip to Austin, Houston and the farm.',yt:'aH6li7iSCcg'},
  {id:'texas-winter-2021',c:['#27465f','#f8dfb4'],t:'Texas 2021 (Winter)',y:2021,dur:'2:44',where:'Houston, Texas',d:'A winter trip to Houston.',yt:'8HqxzWKr_TA'},
  {id:'bangladesh-2018',c:['#62cbc6','#421022'],t:'Bangladesh 2018',y:2018,dur:'4:33',where:'Dhaka and Suagazi, Bangladesh',d:'Visiting family in Bangladesh.',yt:'FEDLo-hdE44'},
  {id:'europe-2017',c:['#1c7a33','#f3ffe0'],t:'Europe 2017',y:2017,dur:'11:20',where:'Madrid, Lisbon and Barcelona',d:'A trip through Spain and Portugal.',yt:'oATlC-H8RfY'},
- {id:'atlanta-2017',c:['#f4d3bb','#1b2b22'],t:'Atlanta 2017',y:2017,dur:'3:12',where:'Atlanta, Georgia',d:'Touring CNN Center and the World of Coca-Cola, and trying every soda flavor.',yt:'uJK2nPpeCbs'},
+ {id:'atlanta-2017',c:['#cddbd2','#17291f'],t:'Atlanta 2017',y:2017,dur:'3:12',where:'Atlanta, Georgia',d:'Touring CNN Center and the World of Coca-Cola, and trying every soda flavor.',yt:'uJK2nPpeCbs'},
  {id:'pnw-2017',c:['#2fabe6','#04202f'],t:'Pacific Northwest 2017',y:2017,dur:'2:30',where:'Northern California, Oregon and Washington',d:'A road trip up the West Coast to Seattle.',yt:'tHmJX9xXOfA'},
  {id:'europe-2016',c:['#c3d68f','#1d2d14'],t:'Europe 2016',y:2016,dur:'9:30',where:'Switzerland and Germany',d:'A summer trip to Europe.',yt:'AxOVIaAfpw0'}
 ];
 // Albums come from media/photos/albums.json. Optional extras here: colors for the album page and where to center its cover.
-const albumLook={'qatar-2026':{c:['#0f4a4d','#e9f5ee'],pos:'62% 50%'},'saudi-arabia-2026':{c:['#22304f','#f3e6c8'],pos:'50% 62%'},'bangladesh-2026':{c:['#b4452f','#fff3e2'],pos:'50% 50%'},'sonargaon-2026':{c:['#efd9b4','#5a1c10'],pos:'72% 50%'}};
+const albumLook={'qatar-2026':{c:['#0f4a4d','#e9f5ee'],pos:'62% 50%'},'saudi-arabia-2026':{c:['#22304f','#f3e6c8'],pos:'50% 62%'},'bangladesh-2026':{c:['#1d4a35','#eef6e4'],pos:'50% 50%'},'sonargaon-2026':{c:['#efd9b4','#5a1c10'],pos:'72% 50%'}};
 const albumDefault={c:['#22304f','#f3e6c8'],pos:'50% 50%'};
-const colors={white:['#ffffff','#141414'],brick:['#b4452f','#fff3e2'],leaf:['#1f2c19','#eaf3d5']};
+const colors={open:['#2a53e8','#ffffff'],white:['#ffffff','#141414'],night:['#141414','#ffffff'],leaf:['#1f2c19','#eaf3d5']};
 films.forEach(f=>colors[f.id]=f.c);
 
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -297,7 +297,7 @@ const RM=matchMedia('(prefers-reduced-motion: reduce)').matches,yl=f=>f.yl||f.y,
 $('yr').textContent=new Date().getFullYear();
 
 /* page color */
-const meta=document.querySelector('meta[name=theme-color]');let home='farm-2026';
+const meta=document.querySelector('meta[name=theme-color]');let home='open';
 const paint=k=>{const [b,i]=colors[k];document.body.style.setProperty('--bg',b);document.body.style.setProperty('--ink',i);meta.content=b};
 
 /* opening mask: the page color with the name cut out of it, zooming out from inside the letter I */
@@ -315,7 +315,7 @@ function mask(){
  $('open').style.opacity=Math.max(0,1-p*7);$('open').style.visibility=p>.15?'hidden':'';
  cx.clearRect(0,0,vw,vh);if(p<.06)return;
  const q=Math.min(1,(p-.06)/.72),s=Math.pow(S0,1-(1-Math.pow(1-q,2.2)));
- cx.fillStyle=colors['farm-2026'][0];cx.fillRect(0,0,vw,vh);
+ cx.fillStyle=colors.open[0];cx.fillRect(0,0,vw,vh);
  cx.save();cx.globalCompositeOperation='destination-out';cx.translate(zx+s*(ox-zx),zy+s*(oy-zy));cx.scale(s*k0,s*k0);cx.fill(L.path);cx.restore();
 }
 let tick=0;const hi=$('hi'),ab=$('ab');
