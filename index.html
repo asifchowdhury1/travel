@@ -273,7 +273,7 @@ dialog::backdrop{background:none}
 
 <script>
 {
-// yt: each video's YouTube id. ys: every year a video covers (used by the year filter); yl: how its year is shown. c: page color and text color.
+// yt: each video's YouTube id. ys: every year a video covers (used by the year filter); yl: how its year is shown. c: page color and text color. pv, pc: optional left-right crop of the still in the big view and in the smaller cards.
 const films=[
  {id:'farm-2026',c:['#c6c2f0','#1d1838'],t:'Farm 2026',y:2026,dur:'3:57',where:'Centerville, Texas',d:'A weekend with family at a farm in Centerville, Texas.',yt:'pqQzENzQh5M'},
  {id:'england-2024',c:['#a3caf0','#0f2440'],t:'England 2024',y:2024,dur:'2:59',where:'London, Cambridge and Manchester',d:'A trip to London, Cambridge and Manchester.',yt:'ln3u1tSvNAk'},
@@ -284,7 +284,7 @@ const films=[
  {id:'europe-2017',c:['#1c7a33','#f3ffe0'],t:'Europe 2017',y:2017,dur:'11:20',where:'Madrid, Lisbon and Barcelona',d:'A trip through Spain and Portugal.',yt:'oATlC-H8RfY'},
  {id:'atlanta-2017',c:['#cddbd2','#17291f'],t:'Atlanta 2017',y:2017,dur:'3:12',where:'Atlanta, Georgia',d:'Touring CNN Center and the World of Coca-Cola, and trying every soda flavor.',yt:'uJK2nPpeCbs'},
  {id:'pnw-2017',c:['#2fabe6','#04202f'],t:'Pacific Northwest 2017',y:2017,dur:'2:30',where:'Northern California, Oregon and Washington',d:'A road trip up the West Coast to Seattle.',yt:'tHmJX9xXOfA'},
- {id:'europe-2016',c:['#c3d68f','#1d2d14'],t:'Europe 2016',y:2016,dur:'9:30',where:'Switzerland and Germany',d:'A summer trip to Europe.',yt:'AxOVIaAfpw0'}
+ {id:'europe-2016',pv:'68%',pc:'100%',c:['#c3d68f','#1d2d14'],t:'Europe 2016',y:2016,dur:'9:30',where:'Switzerland and Germany',d:'A summer trip to Europe.',yt:'AxOVIaAfpw0'}
 ];
 // Albums come from media/photos/albums.json. Optional extras here: colors for the album page and where to center its cover.
 const albumLook={'qatar-2026':{c:['#0f4a4d','#e9f5ee'],pos:'62% 50%'},'saudi-arabia-2026':{c:['#22304f','#f3e6c8'],pos:'50% 62%'},'bangladesh-2026':{c:['#1d4a35','#eef6e4'],pos:'50% 50%'},'sonargaon-2026':{c:['#efd9b4','#5a1c10'],pos:'72% 50%'}};
@@ -293,7 +293,7 @@ const colors={open:['#2a53e8','#ffffff'],white:['#ffffff','#141414'],night:['#14
 films.forEach(f=>colors[f.id]=f.c);
 
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const RM=matchMedia('(prefers-reduced-motion: reduce)').matches,yl=f=>f.yl||f.y,thumb=f=>`thumbs/${f.id}.jpg?v=4`;
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches,yl=f=>f.yl||f.y,thumb=f=>`thumbs/${f.id}.jpg?v=5`;
 $('yr').textContent=new Date().getFullYear();
 
 /* page color */
@@ -359,8 +359,8 @@ fetch('media/drone/clips.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.
 }).catch(slideshow);
 
 /* videos: scrolling titles and the still beside them */
-$('items').insertAdjacentHTML('beforeend',films.map(f=>`<button type="button" class="it" data-id="${f.id}" data-c="${f.id}" aria-label="Play ${esc(f.t)}"><img class="shot" src="${thumb(f)}" alt="" loading="lazy" width="1600" height="900"><h3>${esc(f.t)}</h3><span class="wh">${esc(f.where)}</span><p>${esc(f.d)}</p><span class="go2 num"><span class="tri"></span>${f.dur}</span></button>`).join(''));
-$('viewB').innerHTML=films.map(f=>`<img src="${thumb(f)}" alt="" loading="lazy">`).join('')+'<span class="tri"></span>';
+$('items').insertAdjacentHTML('beforeend',films.map(f=>`<button type="button" class="it" data-id="${f.id}" data-c="${f.id}" aria-label="Play ${esc(f.t)}"><img class="shot" style="object-position:${f.pc||'50%'} 50%" src="${thumb(f)}" alt="" loading="lazy" width="1600" height="900"><h3>${esc(f.t)}</h3><span class="wh">${esc(f.where)}</span><p>${esc(f.d)}</p><span class="go2 num"><span class="tri"></span>${f.dur}</span></button>`).join(''));
+$('viewB').innerHTML=films.map(f=>`<img src="${thumb(f)}" alt="" loading="lazy" style="object-position:${f.pv||'50%'} 50%">`).join('')+'<span class="tri"></span>';
 const its=[...document.querySelectorAll('.it')],stills=[...$('viewB').querySelectorAll('img')];let cur=-1;
 function stage(i){
  if(i===cur)return;$('view').classList.toggle('back',i<cur);
@@ -376,7 +376,7 @@ document.querySelectorAll('[data-c]').forEach(x=>mid.observe(x));
 /* every video + year filter */
 const years=['All',...[...new Set(films.flatMap(f=>f.ys||[f.y]))].sort((a,b)=>b-a)];
 $('seg').innerHTML=years.map((y,i)=>`<button type="button" data-y="${y}" aria-pressed="${!i}">${y}</button>`).join('');
-$('grid').innerHTML=films.map(f=>`<button type="button" class="card" data-id="${f.id}" aria-label="Play ${esc(f.t)}"><span class="im"><img src="${thumb(f)}" alt="" loading="lazy"></span><b>${esc(f.t)}</b><span>${esc(f.where)}</span><span class="num">${yl(f)}, ${f.dur}</span></button>`).join('');
+$('grid').innerHTML=films.map(f=>`<button type="button" class="card" data-id="${f.id}" aria-label="Play ${esc(f.t)}"><span class="im"><img style="object-position:${f.pc||'50%'} 50%" src="${thumb(f)}" alt="" loading="lazy"></span><b>${esc(f.t)}</b><span>${esc(f.where)}</span><span class="num">${yl(f)}, ${f.dur}</span></button>`).join('');
 $('seg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
  [...$('seg').children].forEach(x=>x.setAttribute('aria-pressed',x===b));
  [...$('grid').children].forEach((c,i)=>c.hidden=b.dataset.y!=='All'&&!(films[i].ys||[films[i].y]).includes(+b.dataset.y))});
