@@ -6,7 +6,7 @@
 <title>Asif Chowdhury</title>
 <meta name="claude:search" content="Asif Chowdhury's personal site with his videos and photo albums. A full-screen drone reel shrinks into the letters of his name, then the page changes color with each video. Videos play in a pop-up, albums open full screen.">
 <meta name="description" content="Videos by Asif Chowdhury.">
-<meta name="theme-color" content="#2a53e8">
+<meta name="theme-color" content="#0a0a0c">
 <meta property="og:title" content="Asif Chowdhury">
 <meta property="og:description" content="Videos by Asif Chowdhury.">
 <meta property="og:type" content="website">
@@ -21,9 +21,9 @@
 <style>
 @font-face{font-family:"Mona Sans";src:url(fonts/mona-sans.woff2) format("woff2");font-weight:200 900;font-stretch:75% 125%;font-display:swap}
 /* --bg and --ink are registered as colors so the whole page can fade from one video's color to the next */
-@property --bg{syntax:"<color>";inherits:true;initial-value:#2a53e8}
+@property --bg{syntax:"<color>";inherits:true;initial-value:#0a0a0c}
 @property --ink{syntax:"<color>";inherits:true;initial-value:#ffffff}
-:root{--pad:max(18px,3.4vw);--ease:cubic-bezier(.2,.8,.2,1)}
+:root{color-scheme:dark;--pad:max(18px,3.4vw);--ease:cubic-bezier(.2,.8,.2,1)}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
@@ -38,11 +38,11 @@ h1,h2,h3{font-weight:850;font-stretch:112%;line-height:.94;letter-spacing:-.028e
 
 /* top bar: solid chips so they read over footage and over every page color */
 .top{position:fixed;inset:0 0 auto;z-index:20;display:flex;justify-content:space-between;gap:12px;padding:max(16px,env(safe-area-inset-top)) var(--pad) 0;pointer-events:none}
-.top>*{pointer-events:auto;background:var(--ink);color:var(--bg);border-radius:99px;height:46px;display:flex;align-items:center;font-size:15px;font-weight:650}
+.top>*{pointer-events:auto;background:color-mix(in srgb,var(--bg) 84%,var(--ink));color:var(--ink);border-radius:99px;height:46px;display:flex;align-items:center;font-size:15px;font-weight:650}
 .brand{padding:0 20px;white-space:nowrap;flex:none;font-weight:800;font-stretch:112%;letter-spacing:-.02em}
 .links{padding:4px}
 .links a{height:38px;padding:0 16px;border-radius:99px;display:flex;align-items:center}
-.links a:hover{background:var(--bg);color:var(--ink)}
+.links a:hover{background:var(--ink);color:var(--bg)}
 
 /* opening: the reel fills the screen, then scrolling closes the page in around it until it shows only through the name */
 .hero{position:relative;height:230svh}
@@ -53,7 +53,7 @@ h1,h2,h3{font-weight:850;font-stretch:112%;line-height:.94;letter-spacing:-.028e
 .reel video{object-fit:cover;opacity:0;transition:opacity 1.2s}
 .reel video.on{opacity:1}
 #mask{pointer-events:none}
-.open{position:absolute;inset:auto 0 0;padding:26vh var(--pad) max(26px,3.4vh);color:#fff;background:linear-gradient(transparent,rgba(10,14,10,.62))}
+.open{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:0 var(--pad) max(26px,3.4vh);color:#fff;background:linear-gradient(rgba(8,8,10,.34),rgba(8,8,10,.26) 45%,rgba(8,8,10,.84))}
 .open .life{font-size:clamp(18px,1.9vw,28px);font-weight:600;margin-bottom:.5em}
 .open h1{font-size:calc((100vw - 2*var(--pad))*.1175);font-weight:900;font-stretch:125%;line-height:.9;letter-spacing:-.035em;white-space:nowrap;margin-left:-.05em;overflow:hidden;padding-bottom:.2em;margin-bottom:-.02em}
 .open h1 span{display:inline-block;animation:up 1.1s var(--ease) both}
@@ -229,12 +229,12 @@ dialog::backdrop{background:none}
  <div class="view" id="view"><button type="button" id="viewB"></button></div>
 </section>
 
-<section class="sec" id="index" data-c="white">
+<section class="sec" id="index" data-c="plain">
  <div class="head"><h2>Every video</h2><div class="seg" id="seg" role="group" aria-label="Filter by year"></div></div>
  <div class="grid" id="grid"></div>
 </section>
 
-<section class="sec" id="photos" data-c="night" hidden>
+<section class="sec" id="photos" data-c="plain" hidden>
  <div class="head"><h2>Photo albums</h2></div>
  <div id="albums"></div>
 </section>
@@ -275,21 +275,21 @@ dialog::backdrop{background:none}
 {
 // yt: each video's YouTube id. ys: every year a video covers (used by the year filter); yl: how its year is shown. c: page color and text color. pv, pc: optional left-right crop of the still in the big view and in the smaller cards.
 const films=[
- {id:'farm-2026',c:['#c6c2f0','#1d1838'],t:'Farm 2026',y:2026,dur:'3:57',where:'Centerville, Texas',d:'A weekend with family at a farm in Centerville, Texas.',yt:'pqQzENzQh5M'},
- {id:'england-2024',c:['#a3caf0','#0f2440'],t:'England 2024',y:2024,dur:'2:59',where:'London, Cambridge and Manchester',d:'A trip to London, Cambridge and Manchester.',yt:'ln3u1tSvNAk'},
- {id:'senior-year',c:['#a3122b','#ffd84d'],t:'Senior Year',y:2022,ys:[2021,2022],yl:'2021–22',dur:'31:18',where:'High school, 2021–2022',d:'My senior year of high school, fall 2021 to spring 2022.',yt:'aJHG6NhfE04'},
- {id:'texas-summer-2021',c:['#f8df52','#2b2408'],t:'Texas 2021 (Summer)',y:2021,dur:'4:01',where:'Austin, Houston and the farm',d:'A summer trip to Austin, Houston and the farm.',yt:'aH6li7iSCcg'},
- {id:'texas-winter-2021',c:['#27465f','#f8dfb4'],t:'Texas 2021 (Winter)',y:2021,dur:'2:44',where:'Houston, Texas',d:'A winter trip to Houston.',yt:'8HqxzWKr_TA'},
- {id:'bangladesh-2018',c:['#62cbc6','#421022'],t:'Bangladesh 2018',y:2018,dur:'4:33',where:'Dhaka and Suagazi, Bangladesh',d:'Visiting family in Bangladesh.',yt:'FEDLo-hdE44'},
- {id:'europe-2017',c:['#1c7a33','#f3ffe0'],t:'Europe 2017',y:2017,dur:'11:20',where:'Madrid, Lisbon and Barcelona',d:'A trip through Spain and Portugal.',yt:'oATlC-H8RfY'},
- {id:'atlanta-2017',c:['#cddbd2','#17291f'],t:'Atlanta 2017',y:2017,dur:'3:12',where:'Atlanta, Georgia',d:'Touring CNN Center and the World of Coca-Cola, and trying every soda flavor.',yt:'uJK2nPpeCbs'},
- {id:'pnw-2017',c:['#2fabe6','#04202f'],t:'Pacific Northwest 2017',y:2017,dur:'2:30',where:'Northern California, Oregon and Washington',d:'A road trip up the West Coast to Seattle.',yt:'tHmJX9xXOfA'},
- {id:'europe-2016',pv:'68%',pc:'100%',c:['#c3d68f','#1d2d14'],t:'Europe 2016',y:2016,dur:'9:30',where:'Switzerland and Germany',d:'A summer trip to Europe.',yt:'AxOVIaAfpw0'}
+ {id:'farm-2026',c:['#2a2147','#e6defc'],t:'Farm 2026',y:2026,dur:'3:57',where:'Centerville, Texas',d:'A weekend with family at a farm in Centerville, Texas.',yt:'pqQzENzQh5M'},
+ {id:'england-2024',c:['#0f2c4d','#cfe4fb'],t:'England 2024',y:2024,dur:'2:59',where:'London, Cambridge and Manchester',d:'A trip to London, Cambridge and Manchester.',yt:'ln3u1tSvNAk'},
+ {id:'senior-year',c:['#560b19','#ffd84d'],t:'Senior Year',y:2022,ys:[2021,2022],yl:'2021–22',dur:'31:18',where:'High school, 2021–2022',d:'My senior year of high school, fall 2021 to spring 2022.',yt:'aJHG6NhfE04'},
+ {id:'texas-summer-2021',c:['#3a2f08','#fbe36a'],t:'Texas 2021 (Summer)',y:2021,dur:'4:01',where:'Austin, Houston and the farm',d:'A summer trip to Austin, Houston and the farm.',yt:'aH6li7iSCcg'},
+ {id:'texas-winter-2021',c:['#16293a','#f8dfb4'],t:'Texas 2021 (Winter)',y:2021,dur:'2:44',where:'Houston, Texas',d:'A winter trip to Houston.',yt:'8HqxzWKr_TA'},
+ {id:'bangladesh-2018',c:['#0b3b3b','#a9efe9'],t:'Bangladesh 2018',y:2018,dur:'4:33',where:'Dhaka and Suagazi, Bangladesh',d:'Visiting family in Bangladesh.',yt:'FEDLo-hdE44'},
+ {id:'europe-2017',c:['#0d3d1b','#dcf7c8'],t:'Europe 2017',y:2017,dur:'11:20',where:'Madrid, Lisbon and Barcelona',d:'A trip through Spain and Portugal.',yt:'oATlC-H8RfY'},
+ {id:'atlanta-2017',c:['#1c2b24','#d5e6db'],t:'Atlanta 2017',y:2017,dur:'3:12',where:'Atlanta, Georgia',d:'Touring CNN Center and the World of Coca-Cola, and trying every soda flavor.',yt:'uJK2nPpeCbs'},
+ {id:'pnw-2017',c:['#06344c','#aee2fb'],t:'Pacific Northwest 2017',y:2017,dur:'2:30',where:'Northern California, Oregon and Washington',d:'A road trip up the West Coast to Seattle.',yt:'tHmJX9xXOfA'},
+ {id:'europe-2016',pv:'68%',pc:'100%',c:['#27351a','#d9ecae'],t:'Europe 2016',y:2016,dur:'9:30',where:'Switzerland and Germany',d:'A summer trip to Europe.',yt:'AxOVIaAfpw0'}
 ];
 // Albums come from media/photos/albums.json. Optional extras here: colors for the album page and where to center its cover.
-const albumLook={'qatar-2026':{c:['#0f4a4d','#e9f5ee'],pos:'62% 50%'},'saudi-arabia-2026':{c:['#22304f','#f3e6c8'],pos:'50% 62%'},'bangladesh-2026':{c:['#1d4a35','#eef6e4'],pos:'50% 50%'},'sonargaon-2026':{c:['#efd9b4','#5a1c10'],pos:'72% 50%'}};
-const albumDefault={c:['#22304f','#f3e6c8'],pos:'50% 50%'};
-const colors={open:['#2a53e8','#ffffff'],white:['#ffffff','#141414'],night:['#141414','#ffffff'],leaf:['#1f2c19','#eaf3d5']};
+const albumLook={'qatar-2026':{c:['#0b3335','#e9f5ee'],pos:'62% 50%'},'saudi-arabia-2026':{c:['#18233b','#f3e6c8'],pos:'50% 62%'},'bangladesh-2026':{c:['#12352a','#eef6e4'],pos:'50% 50%'},'sonargaon-2026':{c:['#321425','#f6dfe9'],pos:'72% 50%'}};
+const albumDefault={c:['#18233b','#f3e6c8'],pos:'50% 50%'};
+const colors={open:['#0a0a0c','#ffffff'],plain:['#0c0c0e','#f4f4f2'],leaf:['#141c10','#eaf3d5']};
 films.forEach(f=>colors[f.id]=f.c);
 
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -313,10 +313,15 @@ function size(){
 function mask(){
  const run=hero.offsetHeight-vh,p=RM||run<=0?0:Math.min(1,Math.max(0,scrollY/run));
  $('open').style.opacity=Math.max(0,1-p*7);$('open').style.visibility=p>.15?'hidden':'';
- cx.clearRect(0,0,vw,vh);if(p<.06)return;
- const q=Math.min(1,(p-.06)/.72),s=Math.pow(S0,1-(1-Math.pow(1-q,2.2)));
+ cx.clearRect(0,0,vw,vh);const q=Math.min(1,Math.max(0,(p-.06)/.72));
+ // the footage brightens as the page closes in, so the letters stand out on black
+ $('reel').style.filter=q?`brightness(${(1+.6*q).toFixed(2)})`:'';if(!q)return;
+ const s=Math.pow(S0,1-(1-Math.pow(1-q,2.2)));
  cx.fillStyle=colors.open[0];cx.fillRect(0,0,vw,vh);
- cx.save();cx.globalCompositeOperation='destination-out';cx.translate(zx+s*(ox-zx),zy+s*(oy-zy));cx.scale(s*k0,s*k0);cx.fill(L.path);cx.restore();
+ cx.save();cx.translate(zx+s*(ox-zx),zy+s*(oy-zy));cx.scale(s*k0,s*k0);
+ // outline first, then cut the letters out, so only the outer edge of the line stays
+ cx.strokeStyle=`rgba(255,255,255,${.55*q})`;cx.lineWidth=3/(s*k0);cx.stroke(L.path);
+ cx.globalCompositeOperation='destination-out';cx.fill(L.path);cx.restore();
 }
 let tick=0;const hi=$('hi'),ab=$('ab');
 addEventListener('scroll',()=>{if(tick)return;tick=requestAnimationFrame(()=>{tick=0;if(scrollY<hero.offsetHeight+100)mask();
