@@ -438,11 +438,16 @@ const openAlbum=m=>fetch(m.json+'?t='+Date.now(),{cache:'no-store'}).then(r=>r.j
 });
 build();size();document.fonts&&document.fonts.ready.then(measure);addEventListener('load',measure);
 new ResizeObserver(measure).observe($('stops'));
+let moved=false;['wheel','touchmove','keydown','pointerdown'].forEach(t=>addEventListener(t,()=>{moved=true},{passive:true,once:true}));
 fetch('media/photos/albums.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():[]).then(list=>{
  if(!list.length)return;albums=list;$('photos').hidden=false;$('navPhotos').hidden=false;
  $('albums').innerHTML=list.map((a,i)=>`<button type="button" class="card" data-a="${i}" aria-label="Open album ${esc(a.title)}"><img src="${esc(a.cover)}" alt="" loading="lazy" style="object-position:${pos[a.id]||'50% 50%'}"><b>${esc(a.title)}</b><span>${esc(a.place||'')}</span><span class="num">${a.count||''} photos</span></button>`).join('');
  $('albums').addEventListener('click',e=>{const c=e.target.closest('.card');if(c)openAlbum(albums[+c.dataset.a])});build();
-}).catch(()=>{});
+}).catch(()=>{}).finally(()=>{
+ /* open at the stop named in the address. The stops are only complete here, so the browser cannot do it itself */
+ const el=location.hash.startsWith('#stop-')&&$(location.hash.slice(1)),nav=performance.getEntriesByType('navigation')[0];
+ if(el&&!moved&&(!nav||nav.type==='navigate'))el.scrollIntoView({behavior:'instant'});
+});
 const showPh=i=>{const n=album.photos.length;li=(i+n)%n;const p=album.photos[li],m=$('lbImg');m.style.setProperty('--r',p.w/p.h||1.5);m.style.backgroundImage=`url("${p.thumb}")`;m.src=p.src;$('lbC').textContent=`${li+1} / ${n}`;
  [1,-1].forEach(d=>{new Image().src=album.photos[(li+d+n)%n].src})};
 $('wall').addEventListener('click',e=>{const b=e.target.closest('button');if(b){showPh(+b.dataset.i);show(lb)}});

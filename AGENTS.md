@@ -36,7 +36,8 @@ python3 scripts/check_site.py   # run before every push
 - A push to `main` is a deploy. GitHub Pages serves the root of `main`, usually live in 1 to 2 minutes.
 - Start from the latest `main`. Never force-push `main` or rewrite history without Asif's explicit approval.
 - Cloud sessions work on a branch and open a pull request. Merging it publishes. Say clearly that the change is not live until then.
-- Local sessions may push small requested changes straight to `main`. Use a branch for redesigns and anything risky.
+- **Never put experimental designs or incomplete changes on the live site without Asif's approval.** Keep them on a branch, show him (screenshots work on his phone), and wait for a clear yes before merging or pushing to `main`.
+- Local sessions may push small, finished changes he asked for straight to `main`. Use a branch for redesigns and anything risky.
 - Batch changes into one push. Several quick pushes cancel each other's deploys.
 - Before telling Asif to refresh, confirm the deploy succeeded for your commit, then give a link with a new `?v=` number.
 - Keep the branches `old-design`, `scroll-design` and `shelf-design`. They are the saved designs.
@@ -47,9 +48,9 @@ python3 scripts/check_site.py   # run before every push
 - No placeholders, "coming soon" cards, new sections or helper pages unless he asks.
 - Dark, with nothing bright on the front. No orange. Do not show video thumbnails large.
 - Easy to use matters as much as looking impressive. Phones matter.
-- Remove only the content he names. The current albums have been reviewed.
+- Keep existing media and saved designs. Remove only the content he names. The current albums have been reviewed.
 - Do the technical work yourself and explain results in plain language.
-- He checks the live site in Chrome, so finish the job: a requested change should reach the live site, not stop at a local edit.
+- He checks the live site in Chrome, so finish the job: a finished change he asked for should reach the live site, not stop at a local edit. Experiments and unfinished work wait for his approval.
 
 ## Constraints
 - The repo and everything in it are public, including these docs and every commit. Never commit credentials, originals, private paths, private plans or notes about people.

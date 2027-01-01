@@ -66,12 +66,12 @@ GitHub is the source of truth. Local and cloud sessions share nothing except wha
 **Cloud**
 1. Start a session on `asifchowdhury1/travel`, from `main`.
 2. Claude works on its own branch, pushes it and opens a pull request.
-3. Merge the pull request. That publishes it.
+3. Look at the screenshots, since a pull request has no preview address. Merge it when you approve. That publishes it.
 
 **Local**
 1. Get the latest: `git switch main && git pull --ff-only`
-2. Small change: commit on `main`, then `git push`. That publishes it.
-3. Larger change: `git switch -c <name>`, commit, `git push -u origin <name>`, open a pull request, merge.
+2. Small, finished change: commit on `main`, then `git push`. That publishes it.
+3. Larger or experimental change: `git switch -c <name>`, commit, `git push -u origin <name>`, open a pull request, and merge once Asif approves.
 
 **Switching**
 - Leaving the Mac: commit and push. Cloud sessions cannot see unpushed work.
