@@ -1,0 +1,13 @@
+# macOS
+.DS_Store
+._*
+
+# local only: private notes, worktrees, originals waiting to be processed
+CLAUDE.local.md
+.claude/worktrees/
+.claude/settings.local.json
+/originals/
+
+# Python
+.venv/
+__pycache__/
