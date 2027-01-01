@@ -56,11 +56,11 @@ Wait for `completed success` on your commit. Without `gh`, look at the repo's Ac
 To undo a bad deploy: `git revert <commit>` and push.
 
 ## Working locally and in the cloud
-GitHub is the source of truth. Local and cloud sessions share nothing except what has been pushed.
+GitHub is the source of truth. Claude Code Cloud is the primary place to develop the site. Local Claude Code is for importing media from the MacBook or the external drive. The two share nothing except what has been pushed.
 
 | Use | For |
 | --- | --- |
-| Cloud (claude.ai/code or the Code tab in the Claude phone app) | Design, fixes, features, text, and content already in the repo or on YouTube |
+| Cloud, the default (claude.ai/code or the Code tab in the Claude phone app) | Design, fixes, features, text, and content already in the repo or on YouTube |
 | Local, on the Mac | Importing photos, footage or frames from the computer or external drive |
 
 **Cloud**
@@ -81,6 +81,19 @@ GitHub is the source of truth. Local and cloud sessions share nothing except wha
 - Avoid having two sessions edit the same page at the same time.
 - Large media: push in batches of about 60 photos, with the JSON lists last, so the site never lists a file that is not there yet.
 
-**Cloud environment.** The default one is enough: no setup script, environment variables, secrets or build command. Python 3 and Node are already there. With the default Limited network, sessions cannot open YouTube or the live site, so check playback yourself after merging. To let Claude check them, add `*.youtube.com`, `*.ytimg.com`, `*.googlevideo.com` and `asifchowdhury1.github.io` to the environment's allowed domains.
+**Cloud environment.** No setup script, environment variables, secrets or build command are needed. Python 3, Node, ffmpeg, Pillow and a Chromium browser for testing are already there.
+
+Network access is limited to approved domains. These were added for this site on January 1, 2027, and are saved in the environment for later sessions:
+
+| Domain | For |
+| --- | --- |
+| `asifchowdhury1.github.io` | Checking the live site after a deploy |
+| `www.youtube.com`, `i.ytimg.com`, `www.google.com` | Loading the YouTube player and checking that videos are available |
+
+What a cloud session still cannot do:
+- **Play a video through.** The player opens with the right title and length, but the footage comes from `*.googlevideo.com`, which is not approved. Asif can add it in the environment's settings; until then, play a video yourself after a deploy that affects them.
+- **Give a preview link.** Unpublished changes are shown as screenshots.
+- **Test a real iPhone or Safari**, or judge how smooth the globe feels. Phone size is emulated in Chromium, and graphics run in software.
+- **Reach the Mac or the external drive.** New photos and footage need a local session.
 
 Claude Code reads `CLAUDE.md`. Codex and other agents read `AGENTS.md`. Both carry the same rules.
