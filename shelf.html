@@ -320,21 +320,25 @@ fetch('media/drone/clips.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.
  if(!clips.length)return slideshow();
  $('slides').innerHTML='<div class="on"></div>';$('slides').firstChild.style.backgroundImage=`url("${clips[0].poster}")`;$('nowT').textContent=clips[0].where||'';
  if(RM)return;
- $('ticks').innerHTML=clips.map(()=>'<i></i>').join('');const T=[...$('ticks').children];let ri=-1,going=false,errs=0;
+ $('ticks').innerHTML=clips.map(()=>'<i></i>').join('');const T=[...$('ticks').children];let ri=-1,going=false,errs=0,blocked=false;
  function next(){
   if(going)return;going=true;
   ri=(ri+1)%clips.length;const c=clips[ri],bi=front<0?0:front^1,v=V[bi];
   v.src=c.src;
-  const go=()=>{v.removeEventListener('canplay',go);v.currentTime=0;v.play().then(()=>{
+  /* play() straight away: iPhones may not load a clip until it is asked to play, so waiting for 'canplay' can hang */
+  v.play().then(()=>{
    const old=front>=0?V[front]:null;
    v.classList.add('on');if(old)old.classList.remove('on');front=bi;going=false;run();
    if(old)setTimeout(()=>{if(!old.classList.contains('on'))old.pause()},1400);
    $('nowT').textContent=c.where||c.place||'';
    T.forEach((x,i)=>{x.classList.remove('on');x.classList.toggle('done',i<ri)});
    T[ri].style.setProperty('--dur',Math.max(1,(v.duration||8)-1.2)+'s');T[ri].classList.add('on');
-  }).catch(()=>{going=false})};
-  if(v.readyState>=3)go();else v.addEventListener('canplay',go);
+  }).catch(e=>{going=false;if(e.name!=='NotSupportedError'&&!v.error){ri--;blocked=true}});
  }
+ /* autoplay refused (iPhone Low Power Mode): start at the first tap. load() inside the tap unlocks the second video too */
+ const retry=()=>{if(!blocked||document.hidden)return;blocked=false;V.forEach(v=>{if(!v.src)v.load()});next()};
+ ['touchend','click','keydown'].forEach(t=>addEventListener(t,retry,{passive:true,capture:true}));
+ document.addEventListener('visibilitychange',retry);
  V.forEach((v,i)=>{
   v.addEventListener('timeupdate',()=>{if(i===front&&v.duration&&v.duration-v.currentTime<1.2)next()});
   v.addEventListener('ended',()=>{if(i===front)next()});
